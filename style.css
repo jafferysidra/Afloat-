@@ -299,3 +299,115 @@ footer {
     }
 }
 
+
+/* =========================
+   CLEAR MY MIND JOURNAL
+========================= */
+
+.journal {
+    display: none;
+    padding: 80px 20px;
+    background: #E9EDE5;
+    text-align: center;
+    animation: journal-appear 0.6s ease;
+}
+
+.journal-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.journal h2 {
+    font-size: clamp(36px, 5vw, 52px);
+    font-weight: normal;
+    color: #405A60;
+    margin-bottom: 18px;
+}
+
+.journal .subtitle {
+    margin-bottom: 35px;
+}
+
+#journalEntry {
+    width: 100%;
+    min-height: 280px;
+    padding: 25px;
+    border: 1px solid #C8D5CA;
+    border-radius: 15px;
+    background: #F8F6EF;
+    color: #405A60;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.8;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#journalEntry::placeholder {
+    color: #A3B0A7;
+}
+
+#journalEntry:focus {
+    border-color: #829E94;
+    box-shadow: 0 0 0 3px rgba(130, 158, 148, 0.12);
+}
+
+.journal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.journal-buttons button {
+    padding: 13px 28px;
+    border: none;
+    border-radius: 30px;
+    background: #64868A;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.journal-buttons button:hover {
+    background: #45676B;
+    transform: translateY(-2px);
+}
+
+.journal-buttons button:last-child {
+    background: transparent;
+    color: #60777A;
+    border: 1px solid #AABBB2;
+}
+
+.journal-buttons button:last-child:hover {
+    background: #DCE5DC;
+}
+
+#saveMessage {
+    margin-top: 18px;
+    color: #64868A;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+@keyframes journal-appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .journal {
+        animation: none;
+    }
+}
