@@ -282,6 +282,21 @@ footer {
     }
 }
 
+.whale-pet {
+    position: fixed !important;
+    bottom: 30px !important;
+    left: 40px !important;
+    z-index: 99999 !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    font-size: 70px !important;
+    animation: none !important;
+    background: white;
+    padding: 10px;
+    border-radius: 50%;
+}
+
     .explore h2 {
         font-size: 27px;
     }
