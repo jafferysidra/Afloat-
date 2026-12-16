@@ -95,10 +95,17 @@
             placeholder="Start wherever you are..."
         ></textarea>
 
-        <div class="journal-buttons">
-            <button onclick="saveJournal()">Save my thoughts</button>
-            <button onclick="closeJournal()">Close</button>
-        </div>
+       <div class="journal-buttons">
+    <button onclick="saveJournal()">Save my thoughts</button>
+    <button onclick="clearJournal()">Delete my thoughts</button>
+    <button onclick="closeJournal()">Close</button>
+</div>
+
+<p class="privacy-note">
+    Your writing is stored in this browser on this device.
+    It is not encrypted, so avoid writing sensitive information
+    on a shared device.
+</p>
 
         <p id="saveMessage"></p>
 
