@@ -47,3 +47,20 @@ document.getElementById("journalEntry").addEventListener("input", function() {
         "Your thoughts are being saved...";
 
 });
+
+// DELETE THE USER'S THOUGHTS
+
+function clearJournal() {
+    const confirmDelete = confirm(
+        "Are you sure you want to delete your saved thoughts?"
+    );
+
+    if (confirmDelete) {
+        localStorage.removeItem("afloatJournal");
+
+        document.getElementById("journalEntry").value = "";
+
+        document.getElementById("saveMessage").textContent =
+            "Your saved thoughts have been deleted.";
+    }
+}
