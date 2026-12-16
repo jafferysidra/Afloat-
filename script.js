@@ -3,6 +3,10 @@
 
 function openJournal() {
     const journal = document.getElementById("journal");
+    const entry = document.getElementById("journalEntry");
+
+    // Load previously saved writing
+    entry.value = localStorage.getItem("afloatJournal") || "";
 
     journal.style.display = "block";
 
