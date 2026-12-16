@@ -175,8 +175,10 @@ footer {
 
 /* MOBILE RESPONSIVENESS */
 
-@media (max-width: 600px) {
 
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
     header {
         flex-direction: column;
         gap: 20px;
@@ -189,6 +191,10 @@ footer {
     .activities {
         grid-template-columns: 1fr;
     }
+
+    .explore h2 {
+        font-size: 27px;
+    }
 }
 
 /* =========================
@@ -199,17 +205,13 @@ footer {
     position: fixed;
     bottom: 22px;
     left: 0;
-    z-index: 1000;
-
+    z-index: 99999;
     width: 65px;
     height: 65px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     animation: whale-swim 24s ease-in-out infinite alternate;
-
     pointer-events: none;
 }
 
@@ -274,7 +276,6 @@ footer {
     }
 }
 
-/* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
     .whale-pet,
     .whale,
@@ -283,22 +284,3 @@ footer {
     }
 }
 
-.whale-pet {
-    position: fixed !important;
-    bottom: 30px !important;
-    left: 40px !important;
-    z-index: 99999 !important;
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    font-size: 70px !important;
-    animation: none !important;
-    background: white;
-    padding: 10px;
-    border-radius: 50%;
-}
-
-    .explore h2 {
-        font-size: 27px;
-    }
-}
