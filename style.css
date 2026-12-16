@@ -411,3 +411,11 @@ footer {
         animation: none;
     }
 }
+.privacy-note {
+    max-width: 500px;
+    margin: 20px auto 0;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #82918C;
+}
