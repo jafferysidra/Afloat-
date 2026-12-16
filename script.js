@@ -5,7 +5,6 @@ function openJournal() {
     const journal = document.getElementById("journal");
     const entry = document.getElementById("journalEntry");
 
-    // Load previously saved writing
     entry.value = localStorage.getItem("afloatJournal") || "";
 
     journal.style.display = "block";
@@ -36,3 +35,15 @@ function saveJournal() {
     document.getElementById("saveMessage").textContent =
         "Your thoughts have been saved on this device.";
 }
+
+
+// AUTOMATICALLY SAVE WHILE TYPING
+
+document.getElementById("journalEntry").addEventListener("input", function() {
+
+    localStorage.setItem("afloatJournal", this.value);
+
+    document.getElementById("saveMessage").textContent =
+        "Your thoughts are being saved...";
+
+});
