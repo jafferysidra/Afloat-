@@ -190,6 +190,98 @@ footer {
         grid-template-columns: 1fr;
     }
 
+/* =========================
+   AFLOAT'S LITTLE WHALE
+========================= */
+
+.whale-pet {
+    position: fixed;
+    bottom: 22px;
+    left: 0;
+    z-index: 1000;
+
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    animation: whale-swim 24s ease-in-out infinite alternate;
+
+    pointer-events: none;
+}
+
+.whale {
+    font-size: 43px;
+    display: inline-block;
+    animation: whale-bob 2s ease-in-out infinite;
+}
+
+.bubble {
+    position: absolute;
+    color: #83B8C2;
+    animation: bubble-rise 2s ease-out infinite;
+}
+
+.bubble-one {
+    top: 0;
+    right: 3px;
+}
+
+.bubble-two {
+    top: 12px;
+    right: -5px;
+    animation-delay: 1s;
+}
+
+@keyframes whale-swim {
+    0% {
+        left: 0;
+        transform: scaleX(1);
+    }
+
+    100% {
+        left: calc(100vw - 65px);
+        transform: scaleX(-1);
+    }
+}
+
+@keyframes whale-bob {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes bubble-rise {
+    0% {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .whale-pet,
+    .whale,
+    .bubble {
+        animation: none;
+    }
+}
+
     .explore h2 {
         font-size: 27px;
     }
