@@ -202,3 +202,139 @@ function openWritingCorner() {
 function openWhiteboard() {
     alert("Your creative whiteboard is coming next!");
 }
+
+// WRITING CORNER
+
+let currentWritingId = null;
+
+function getWritings() {
+    return JSON.parse(localStorage.getItem("afloatWritings") || "[]");
+}
+
+function displayWritings() {
+    const container = document.getElementById("savedWritings");
+    container.innerHTML = "";
+
+    const writings = getWritings();
+
+    if (writings.length === 0) {
+        container.textContent = "Your creative collection is waiting for its first creation.";
+        return;
+    }
+
+    writings.forEach(function(writing) {
+        const card = document.createElement("div");
+        card.className = "saved-writing";
+
+        const title = document.createElement("h4");
+        title.textContent = writing.title;
+
+        const preview = document.createElement("p");
+        preview.textContent = writing.text.slice(0, 100);
+
+        const editButton = document.createElement("button");
+        editButton.textContent = "Open";
+        editButton.onclick = function() {
+            openSavedWriting(writing.id);
+        };
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.onclick = function() {
+            deleteWriting(writing.id);
+        };
+
+        card.append(title, preview, editButton, deleteButton);
+        container.appendChild(card);
+    });
+}
+
+function saveWriting() {
+    const title = document.getElementById("writingTitle").value.trim();
+    const content = document.getElementById("writingText").value;
+
+    if (!title || !content.trim()) {
+        document.getElementById("writingMessage").textContent =
+            "Give your creation a title and write something first.";
+        return;
+    }
+
+    let writings = getWritings();
+
+    if (currentWritingId === null) {
+        writings.push({
+            id: Date.now(),
+            title: title,
+            text: content
+        });
+    } else {
+        writings = writings.map(function(writing) {
+            if (writing.id === currentWritingId) {
+                return {
+                    id: writing.id,
+                    title: title,
+                    text: content
+                };
+            }
+            return writing;
+        });
+    }
+
+    localStorage.setItem("afloatWritings", JSON.stringify(writings));
+
+    document.getElementById("writingMessage").textContent =
+        "Your creation has been saved on this device.";
+
+    currentWritingId = null;
+    displayWritings();
+}
+
+function newWriting() {
+    currentWritingId = null;
+    document.getElementById("writingTitle").value = "";
+    document.getElementById("writingText").value = "";
+    document.getElementById("writingMessage").textContent =
+        "A fresh page, just for you.";
+}
+
+function openSavedWriting(id) {
+    const writing = getWritings().find(function(item) {
+        return item.id === id;
+    });
+
+    if (!writing) return;
+
+    currentWritingId = id;
+    document.getElementById("writingTitle").value = writing.title;
+    document.getElementById("writingText").value = writing.text;
+    document.getElementById("writingMessage").textContent =
+        "You're editing a saved creation.";
+}
+
+function deleteWriting(id) {
+    if (!confirm("Delete this creation?")) return;
+
+    const writings = getWritings().filter(function(item) {
+        return item.id !== id;
+    });
+
+    localStorage.setItem("afloatWritings", JSON.stringify(writings));
+
+    if (currentWritingId === id) {
+        newWriting();
+    }
+
+    displayWritings();
+}
+
+function openWritingCorner() {
+    document.getElementById("creatingSpace").style.display = "block";
+    document.getElementById("writingCorner").style.display = "block";
+
+    displayWritings();
+
+    document.getElementById("writingCorner").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
