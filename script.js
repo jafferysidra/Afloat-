@@ -159,3 +159,46 @@ for (let i = 1; i <= 3; i++) {
             "Your thoughts are being saved...";
     });
 }
+
+// OPEN AN INTEREST
+
+function openInterest(interest) {
+
+    if (interest === "creating") {
+        document.getElementById("reflection").style.display = "none";
+
+        const space = document.getElementById("creatingSpace");
+        space.style.display = "block";
+        space.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    } else {
+        alert("This little space is coming soon!");
+    }
+}
+
+
+// GO BACK TO INTERESTS
+
+function closeInterest() {
+    document.getElementById("creatingSpace").style.display = "none";
+
+    const reflection = document.getElementById("reflection");
+    reflection.style.display = "block";
+    reflection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+
+// TEMPORARY BUTTONS
+
+function openWritingCorner() {
+    alert("Your writing corner is coming next!");
+}
+
+function openWhiteboard() {
+    alert("Your creative whiteboard is coming next!");
+}
