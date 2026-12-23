@@ -580,3 +580,56 @@ footer {
         animation: none;
     }
 }
+
+/* FLOWER DECORATIONS */
+
+.direction {
+    position: relative;
+    overflow: hidden;
+}
+
+.flower {
+    position: absolute;
+    color: #A8B9A1;
+    pointer-events: none;
+    opacity: 0.65;
+    animation: flower-float 5s ease-in-out infinite;
+}
+
+.flower-one {
+    top: 65px;
+    left: 7%;
+    font-size: 42px;
+}
+
+.flower-two {
+    top: 260px;
+    right: 6%;
+    font-size: 34px;
+    color: #C5A9A2;
+    animation-delay: 1s;
+}
+
+.flower-three {
+    bottom: 80px;
+    left: 9%;
+    font-size: 38px;
+    color: #C5B98F;
+    animation-delay: 2s;
+}
+
+@keyframes flower-float {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-6px) rotate(5deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flower {
+        animation: none;
+    }
+}
