@@ -633,3 +633,69 @@ footer {
         animation: none;
     }
 }
+
+/* INTEREST SELECTION */
+
+.interest-intro {
+    margin: 45px 0 25px;
+}
+
+.interest-intro h3 {
+    color: #56777D;
+    font-size: 24px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.interest-intro p {
+    color: #82918C;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.interest-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+.interest-card {
+    padding: 28px 20px;
+    border: 1px solid #D8E1D9;
+    border-radius: 18px;
+    background: #F5F3EB;
+    color: #405A60;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.25s, background 0.25s;
+}
+
+.interest-card:hover {
+    transform: translateY(-4px);
+    background: #E8EEEA;
+}
+
+.interest-icon {
+    font-size: 30px;
+}
+
+.interest-card h3 {
+    font-size: 19px;
+    font-weight: normal;
+    margin: 15px 0 8px;
+}
+
+.interest-card p {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #82918C;
+}
+
+@media (max-width: 600px) {
+    .interest-grid {
+        grid-template-columns: 1fr;
+    }
+}
