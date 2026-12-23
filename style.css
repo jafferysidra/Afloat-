@@ -494,3 +494,89 @@ footer {
         animation: none;
     }
 }
+
+/* =========================
+   FIND MY DIRECTION
+========================= */
+
+.direction {
+    display: none;
+    padding: 80px 20px;
+    background: #E8EEEA;
+    text-align: center;
+    animation: journal-appear 0.6s ease;
+}
+
+.direction-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.direction h2 {
+    font-size: clamp(36px, 5vw, 52px);
+    font-weight: normal;
+    color: #405A60;
+    margin-bottom: 18px;
+}
+
+.direction-question {
+    text-align: left;
+    margin-bottom: 30px;
+    padding: 28px;
+    background: #F5F3EB;
+    border-radius: 15px;
+    border: 1px solid #D8E1D9;
+}
+
+.direction-question h3 {
+    font-size: 20px;
+    font-weight: normal;
+    color: #56777D;
+    margin-bottom: 12px;
+}
+
+.direction-question p {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #82918C;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.direction-question textarea {
+    width: 100%;
+    min-height: 130px;
+    padding: 20px;
+    border: 1px solid #C8D5CA;
+    border-radius: 12px;
+    background: #FAF9F4;
+    color: #405A60;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.8;
+    resize: vertical;
+    outline: none;
+    transition: 0.3s;
+}
+
+.direction-question textarea::placeholder {
+    color: #A3B0A7;
+}
+
+.direction-question textarea:focus {
+    border-color: #829E94;
+    box-shadow: 0 0 0 3px rgba(130, 158, 148, 0.12);
+}
+
+#directionMessage {
+    margin-top: 18px;
+    color: #64868A;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .direction {
+        animation: none;
+    }
+}
