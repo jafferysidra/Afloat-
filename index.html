@@ -241,6 +241,37 @@
             </div>
 
         </div>
+        
+<!-- MY WRITING CORNER -->
+
+<div id="writingCorner" class="writing-corner">
+
+    <h2>My little writing corner.</h2>
+    <p>Somewhere for all the words you haven't shared yet.</p>
+
+    <input
+        type="text"
+        id="writingTitle"
+        placeholder="Give your creation a title..."
+    >
+
+    <textarea
+        id="writingText"
+        placeholder="Start writing... a poem, a story, a thought..."
+    ></textarea>
+
+    <div class="journal-buttons">
+        <button onclick="saveWriting()">Save my creation</button>
+        <button onclick="newWriting()">New creation</button>
+    </div>
+
+    <p id="writingMessage"></p>
+
+    <h3>My saved creations</h3>
+    <div id="savedWritings"></div>
+
+</div>
+
 
         <button onclick="closeInterest()">Go back</button>
 
