@@ -419,3 +419,78 @@ footer {
     line-height: 1.7;
     color: #82918C;
 }
+
+/* =========================
+   UNDERSTAND MYSELF
+========================= */
+
+.reflection {
+    display: none;
+    padding: 80px 20px;
+    background: #F1F0E8;
+    text-align: center;
+    animation: journal-appear 0.6s ease;
+}
+
+.reflection-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.reflection h2 {
+    font-size: clamp(36px, 5vw, 52px);
+    font-weight: normal;
+    color: #405A60;
+    margin-bottom: 18px;
+}
+
+.reflection-question {
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.reflection-question label {
+    display: block;
+    margin-bottom: 12px;
+    color: #56777D;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.reflection-question textarea {
+    width: 100%;
+    min-height: 130px;
+    padding: 20px;
+    border: 1px solid #C8D5CA;
+    border-radius: 13px;
+    background: #F8F6EF;
+    color: #405A60;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.8;
+    resize: vertical;
+    outline: none;
+    transition: 0.3s;
+}
+
+.reflection-question textarea::placeholder {
+    color: #A3B0A7;
+}
+
+.reflection-question textarea:focus {
+    border-color: #829E94;
+    box-shadow: 0 0 0 3px rgba(130, 158, 148, 0.12);
+}
+
+#reflectionMessage {
+    margin-top: 18px;
+    color: #64868A;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reflection {
+        animation: none;
+    }
+}
