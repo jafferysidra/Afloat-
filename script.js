@@ -67,18 +67,10 @@ function clearJournal() {
 
 // OPEN THE REFLECTION SECTION
 
+// OPEN THE REFLECTION SECTION
+
 function openReflection() {
     const reflection = document.getElementById("reflection");
-
-    // Restore previously saved answers
-    for (let i = 1; i <= 4; i++) {
-        const savedAnswer = localStorage.getItem("afloatReflection" + i);
-
-        document.getElementById("reflection" + i).value =
-            savedAnswer || "";
-    }
-
-    document.getElementById("reflectionMessage").textContent = "";
 
     reflection.style.display = "block";
 
@@ -89,39 +81,7 @@ function openReflection() {
 }
 
 
-// CLOSE THE REFLECTION SECTION
 
-function closeReflection() {
-    document.getElementById("reflection").style.display = "none";
-}
-
-
-// SAVE REFLECTION ANSWERS
-
-function saveReflection() {
-    for (let i = 1; i <= 4; i++) {
-        const answer = document.getElementById("reflection" + i).value;
-
-        localStorage.setItem("afloatReflection" + i, answer);
-    }
-
-    document.getElementById("reflectionMessage").textContent =
-        "Your reflections have been saved on this device.";
-}
-
-
-// AUTOMATICALLY SAVE REFLECTION ANSWERS
-
-for (let i = 1; i <= 4; i++) {
-    const question = document.getElementById("reflection" + i);
-
-    question.addEventListener("input", function() {
-        localStorage.setItem("afloatReflection" + i, this.value);
-
-        document.getElementById("reflectionMessage").textContent =
-            "Your reflections are being saved...";
-    });
-}
 
 function openDirection() {
     const direction = document.getElementById("direction");
