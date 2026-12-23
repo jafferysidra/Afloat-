@@ -338,3 +338,219 @@ function openWritingCorner() {
         block: "start"
     });
 }
+
+/* =========================
+   AFLOAT WHITEBOARD
+========================= */
+
+const canvas = document.getElementById("drawingCanvas");
+const ctx = canvas.getContext("2d");
+
+let isDrawing = false;
+let currentColor = "#405A60";
+let currentSize = 5;
+let isErasing = false;
+let drawingHistory = [];
+
+// Save the current canvas state for undo
+function saveDrawingState() {
+    drawingHistory.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+
+    if (drawingHistory.length > 30) {
+        drawingHistory.shift();
+    }
+}
+
+// Start drawing
+function startDrawing(e) {
+    isDrawing = true;
+
+    saveDrawingState();
+
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+
+    ctx.beginPath();
+    ctx.moveTo(
+        (e.clientX - rect.left) * scaleX,
+        (e.clientY - rect.top) * scaleY
+    );
+}
+
+// Draw
+function draw(e) {
+    if (!isDrawing) return;
+
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+
+    ctx.lineWidth = currentSize;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = isErasing ? "#FFFFFF" : currentColor;
+
+    ctx.lineTo(
+        (e.clientX - rect.left) * scaleX,
+        (e.clientY - rect.top) * scaleY
+    );
+
+    ctx.stroke();
+}
+
+// Stop drawing
+function stopDrawing() {
+    isDrawing = false;
+    ctx.beginPath();
+}
+
+// Mouse and touch support
+canvas.addEventListener("pointerdown", startDrawing);
+canvas.addEventListener("pointermove", draw);
+canvas.addEventListener("pointerup", stopDrawing);
+canvas.addEventListener("pointerleave", stopDrawing);
+canvas.addEventListener("pointercancel", stopDrawing);
+
+// Change marker colour
+document.getElementById("markerColor").addEventListener("input", function() {
+    currentColor = this.value;
+    isErasing = false;
+});
+
+// Change marker size
+document.getElementById("brushSize").addEventListener("input", function() {
+    currentSize = Number(this.value);
+});
+
+// Eraser
+function setEraser() {
+    isErasing = true;
+}
+
+// Undo
+function undoDrawing() {
+    if (drawingHistory.length === 0) return;
+
+    const previousState = drawingHistory.pop();
+    ctx.putImageData(previousState, 0, 0);
+}
+
+// Clear canvas
+function clearWhiteboard() {
+    if (!confirm("Clear your entire drawing?")) return;
+
+    saveDrawingState();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+// Save drawing
+function saveDrawing() {
+    const drawings = JSON.parse(
+        localStorage.getItem("afloatDrawings") || "[]"
+    );
+
+    const image = canvas.toDataURL("image/png");
+
+    drawings.push({
+        id: Date.now(),
+        image: image
+    });
+
+    localStorage.setItem("afloatDrawings", JSON.stringify(drawings));
+
+    document.getElementById("drawingMessage").textContent =
+        "Your drawing has been saved on this device.";
+
+    displayDrawings();
+}
+
+// Display saved drawings
+function displayDrawings() {
+    const container = document.getElementById("savedDrawings");
+    const drawings = JSON.parse(
+        localStorage.getItem("afloatDrawings") || "[]"
+    );
+
+    container.innerHTML = "";
+
+    drawings.forEach(function(drawing) {
+        const card = document.createElement("div");
+        card.className = "saved-drawing";
+
+        const img = document.createElement("img");
+        img.src = drawing.image;
+        img.alt = "Saved drawing";
+
+        const openButton = document.createElement("button");
+        openButton.textContent = "Open";
+        openButton.onclick = function() {
+            openDrawing(drawing.id);
+        };
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.onclick = function() {
+            deleteDrawing(drawing.id);
+        };
+
+        card.append(img, openButton, deleteButton);
+        container.appendChild(card);
+    });
+}
+
+// Reopen drawing
+function openDrawing(id) {
+    const drawings = JSON.parse(
+        localStorage.getItem("afloatDrawings") || "[]"
+    );
+
+    const drawing = drawings.find(function(item) {
+        return item.id === id;
+    });
+
+    if (!drawing) return;
+
+    const image = new Image();
+
+    image.onload = function() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(image, 0, 0);
+        drawingHistory = [];
+    };
+
+    image.src = drawing.image;
+
+    document.getElementById("drawingMessage").textContent =
+        "Your saved drawing is open.";
+}
+
+// Delete drawing
+function deleteDrawing(id) {
+    if (!confirm("Delete this drawing?")) return;
+
+    const drawings = JSON.parse(
+        localStorage.getItem("afloatDrawings") || "[]"
+    );
+
+    const updatedDrawings = drawings.filter(function(item) {
+        return item.id !== id;
+    });
+
+    localStorage.setItem("afloatDrawings", JSON.stringify(updatedDrawings));
+
+    displayDrawings();
+}
+
+// Open whiteboard
+function openWhiteboard() {
+    document.getElementById("creatingSpace").style.display = "block";
+    document.getElementById("creativeWhiteboard").style.display = "block";
+
+    displayDrawings();
+
+    document.getElementById("creativeWhiteboard").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
