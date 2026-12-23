@@ -770,3 +770,113 @@ footer {
         animation: none;
     }
 }
+
+/* MY WRITING CORNER */
+
+.writing-corner {
+    display: none;
+    max-width: 750px;
+    margin: 50px auto;
+    padding: 35px;
+    background: #FAF9F4;
+    border: 1px solid #D8E1D9;
+    border-radius: 20px;
+    text-align: left;
+}
+
+.writing-corner h2 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: normal;
+    color: #405A60;
+    margin-bottom: 12px;
+}
+
+.writing-corner > p {
+    color: #82918C;
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+#writingTitle {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #D8E1D9;
+    border-radius: 10px;
+    background: #F5F3EB;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    color: #405A60;
+    outline: none;
+}
+
+#writingText {
+    width: 100%;
+    min-height: 280px;
+    padding: 20px;
+    border: 1px solid #D8E1D9;
+    border-radius: 12px;
+    background: #F5F3EB;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.9;
+    color: #405A60;
+    resize: vertical;
+    outline: none;
+}
+
+#writingTitle:focus,
+#writingText:focus {
+    border-color: #829E94;
+}
+
+.writing-corner h3 {
+    color: #56777D;
+    font-weight: normal;
+    margin: 35px 0 15px;
+}
+
+.saved-writing {
+    padding: 18px;
+    margin-bottom: 12px;
+    background: #E8EEEA;
+    border-radius: 12px;
+}
+
+.saved-writing h4 {
+    color: #405A60;
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 18px;
+}
+
+.saved-writing p {
+    color: #82918C;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.saved-writing button {
+    margin: 12px 8px 0 0;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #D3E0D9;
+    color: #405A60;
+    cursor: pointer;
+}
+
+#writingMessage {
+    color: #64868A;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .writing-corner {
+        padding: 22px;
+    }
+}
