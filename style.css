@@ -880,3 +880,143 @@ footer {
         padding: 22px;
     }
 }
+
+/* =========================
+   CREATIVE WHITEBOARD
+========================= */
+
+.creative-whiteboard {
+    display: none;
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #FAF9F4;
+    border: 1px solid #D8E1D9;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.creative-whiteboard h2 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: normal;
+    color: #405A60;
+    margin-bottom: 10px;
+}
+
+.creative-whiteboard > p {
+    color: #82918C;
+    font-family: Arial, sans-serif;
+    margin-bottom: 25px;
+}
+
+.whiteboard-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 18px;
+    margin-bottom: 20px;
+    background: #E8EEEA;
+    border-radius: 14px;
+}
+
+.whiteboard-toolbar label {
+    color: #56777D;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+#markerColor {
+    width: 42px;
+    height: 38px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+#brushSize {
+    width: 100px;
+    accent-color: #64868A;
+    cursor: pointer;
+}
+
+.whiteboard-toolbar button {
+    padding: 9px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #D3E0D9;
+    color: #405A60;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.whiteboard-toolbar button:hover {
+    background: #C3D5CA;
+}
+
+#drawingCanvas {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    margin: auto;
+    background: white;
+    border: 1px solid #D8E1D9;
+    border-radius: 12px;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.creative-whiteboard h3 {
+    color: #56777D;
+    font-weight: normal;
+    margin: 30px 0 15px;
+}
+
+#drawingMessage {
+    margin-top: 15px;
+    color: #64868A;
+    font-size: 13px;
+}
+
+.saved-drawing {
+    display: inline-block;
+    width: 180px;
+    margin: 10px;
+    padding: 10px;
+    background: #E8EEEA;
+    border-radius: 12px;
+}
+
+.saved-drawing img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.saved-drawing button {
+    margin-top: 8px;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 7px;
+    background: #D3E0D9;
+    color: #405A60;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .creative-whiteboard {
+        padding: 15px;
+    }
+
+    .whiteboard-toolbar {
+        gap: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .creative-whiteboard {
+        animation: none;
+    }
+}
