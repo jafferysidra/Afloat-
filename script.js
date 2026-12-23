@@ -122,3 +122,40 @@ for (let i = 1; i <= 4; i++) {
             "Your reflections are being saved...";
     });
 }
+
+function openDirection() {
+    const direction = document.getElementById("direction");
+
+    for (let i = 1; i <= 3; i++) {
+        const savedAnswer = localStorage.getItem("afloatDirection" + i);
+        document.getElementById("direction" + i).value = savedAnswer || "";
+    }
+
+    document.getElementById("directionMessage").textContent = "";
+    direction.style.display = "block";
+    direction.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function closeDirection() {
+    document.getElementById("direction").style.display = "none";
+}
+
+function saveDirection() {
+    for (let i = 1; i <= 3; i++) {
+        const answer = document.getElementById("direction" + i).value;
+        localStorage.setItem("afloatDirection" + i, answer);
+    }
+
+    document.getElementById("directionMessage").textContent =
+        "Your thoughts have been saved on this device.";
+}
+
+for (let i = 1; i <= 3; i++) {
+    const question = document.getElementById("direction" + i);
+
+    question.addEventListener("input", function() {
+        localStorage.setItem("afloatDirection" + i, this.value);
+        document.getElementById("directionMessage").textContent =
+            "Your thoughts are being saved...";
+    });
+}
