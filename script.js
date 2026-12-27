@@ -728,7 +728,12 @@ pin.className = "connection-pin";
 pin.type = "button";
 pin.title = "Click to connect a string";
 pin.setAttribute("aria-label", "Connect this destination with a string");
+pin.dataset.placeId = place.id;
 
+pin.addEventListener("click", function(event) {
+    event.stopPropagation();
+    handlePinClick(place.id);
+});
 card.appendChild(pin);
 
         if (place.photo) {
