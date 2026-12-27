@@ -1320,8 +1320,8 @@ footer {
     top: -12px;
     left: 50%;
     transform: translateX(-50%);
-    width: 19px;
-    height: 19px;
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
     background: radial-gradient(
         circle at 35% 30%,
