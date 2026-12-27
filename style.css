@@ -1107,3 +1107,203 @@ footer {
         padding: 20px;
     }
 }
+
+/* =========================
+   MY TRAVEL BOARD
+========================= */
+
+.places-space {
+    display: none;
+    padding: 80px 25px;
+    background: #EAE8DD;
+    text-align: center;
+    animation: journal-appear 0.6s ease;
+}
+
+.places-content {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.places-space h2 {
+    font-size: clamp(36px, 5vw, 52px);
+    font-weight: normal;
+    color: #405A60;
+    margin-bottom: 18px;
+}
+
+/* DESTINATION FORM */
+
+.travel-controls {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #F8F5EB;
+    border: 1px solid #D8D1BE;
+    border-radius: 15px;
+    text-align: left;
+}
+
+.travel-controls h3 {
+    font-weight: normal;
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: #56777D;
+}
+
+.travel-controls input,
+.travel-controls select,
+.travel-controls textarea {
+    display: block;
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 14px;
+    border: 1px solid #D8D1BE;
+    border-radius: 8px;
+    background: #FFFDF7;
+    color: #405A60;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.travel-controls textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.travel-controls label {
+    display: block;
+    margin-bottom: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #56777D;
+}
+
+.travel-controls button {
+    padding: 13px 24px;
+    border: none;
+    border-radius: 25px;
+    background: #64868A;
+    color: white;
+    cursor: pointer;
+}
+
+/* THE CORKBOARD */
+
+.travel-board {
+    position: relative;
+    min-height: 500px;
+    margin: 50px auto;
+    padding: 45px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 30px;
+
+    background-color: #B99B76;
+    background-image:
+        radial-gradient(#8E7354 0.8px, transparent 0.8px),
+        radial-gradient(#D6BC98 0.8px, transparent 0.8px);
+    background-size: 12px 12px, 17px 17px;
+    border: 12px solid #765D43;
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(60, 48, 34, 0.2);
+}
+
+.board-empty {
+    align-self: center;
+    color: #F8F0DF;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    line-height: 1.7;
+}
+
+/* POLAROID CARDS */
+
+.destination-card {
+    position: relative;
+    z-index: 1;
+    width: 210px;
+    padding: 12px 12px 20px;
+    background: #FFFDF7;
+    box-shadow: 2px 5px 12px rgba(0, 0, 0, 0.2);
+    transform: rotate(-2deg);
+    transition: transform 0.25s;
+}
+
+.destination-card:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.destination-card:hover {
+    transform: rotate(0deg) scale(1.04);
+    z-index: 5;
+}
+
+.destination-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+.destination-card h4 {
+    margin-top: 13px;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: normal;
+    color: #405A60;
+}
+
+.destination-card p {
+    margin-top: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #82918C;
+}
+
+.destination-category {
+    display: inline-block;
+    margin-top: 9px;
+    padding: 5px 9px;
+    border-radius: 15px;
+    background: #E8EEEA;
+    color: #56777D;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+}
+
+.destination-delete {
+    margin-top: 12px;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 15px;
+    background: #E9DDD5;
+    color: #795B50;
+    cursor: pointer;
+}
+
+#placesMessage {
+    margin-top: 15px;
+    color: #64868A;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .travel-board {
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .destination-card {
+        width: 100%;
+        max-width: 230px;
+    }
+
+    .travel-controls {
+        padding: 20px;
+    }
+}
