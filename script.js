@@ -720,7 +720,7 @@ function displayDestinations() {
         explore: "Want to explore"
     };
 
-    destinations.forEach(function(place) {
+    destinations.forEach(function(place, index) {
         const card = document.createElement("div");
         card.className = "destination-card";
 
@@ -759,6 +759,7 @@ function displayDestinations() {
 
         card.append(title, note, category, deleteButton);
         board.appendChild(card);
+        makeDraggable(card, place, index);
     });
 }
 
