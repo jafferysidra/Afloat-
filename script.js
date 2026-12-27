@@ -680,6 +680,7 @@ function makeDraggable(card, place, index) {
 
         card.style.left = Math.max(0, newX) + "px";
         card.style.top = Math.max(0, newY) + "px";
+        drawSavedStrings();
     });
 
     card.addEventListener("pointerup", function(event) {
@@ -773,6 +774,7 @@ card.appendChild(pin);
         board.appendChild(card);
         makeDraggable(card, place, index);
     });
+    drawSavedStrings();
 }
 
 function deleteDestination(id) {
@@ -786,4 +788,137 @@ function deleteDestination(id) {
 
     localStorage.setItem("afloatPlaces", JSON.stringify(updated));
     displayDestinations();
+}
+// =========================
+// RED STRING CONNECTIONS
+// =========================
+
+let selectedPin = null;
+let previewString = null;
+
+function getConnections() {
+    return JSON.parse(localStorage.getItem("afloatStrings") || "[]");
+}
+
+function handlePinClick(placeId) {
+    const board = document.getElementById("travelBoard");
+    const layer = document.getElementById("stringLayer");
+
+    // First pin: start a string
+    if (selectedPin === null) {
+        selectedPin = placeId;
+
+        previewString = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "line"
+        );
+
+        previewString.setAttribute("stroke", "#B52D2D");
+        previewString.setAttribute("stroke-width", "3");
+        previewString.setAttribute("stroke-linecap", "round");
+        previewString.setAttribute("stroke-dasharray", "7 5");
+
+        layer.appendChild(previewString);
+
+        board.addEventListener("pointermove", movePreviewString);
+
+        return;
+    }
+
+    // Clicking the same pin cancels the string
+    if (selectedPin === placeId) {
+        cancelString();
+        return;
+    }
+
+    // Second pin: complete the connection
+    const connections = getConnections();
+
+    connections.push({
+        from: selectedPin,
+        to: placeId
+    });
+
+    localStorage.setItem("afloatStrings", JSON.stringify(connections));
+
+    cancelString();
+    drawSavedStrings();
+}
+
+function cancelString() {
+    const board = document.getElementById("travelBoard");
+
+    if (previewString) {
+        previewString.remove();
+    }
+
+    previewString = null;
+    selectedPin = null;
+
+    board.removeEventListener("pointermove", movePreviewString);
+}
+
+function movePreviewString(event) {
+    if (!previewString) return;
+
+    const board = document.getElementById("travelBoard");
+    const rect = board.getBoundingClientRect();
+
+    const x = event.clientX - rect.left + board.scrollLeft;
+    const y = event.clientY - rect.top + board.scrollTop;
+
+    const start = getPinPosition(selectedPin);
+
+    previewString.setAttribute("x1", start.x);
+    previewString.setAttribute("y1", start.y);
+    previewString.setAttribute("x2", x);
+    previewString.setAttribute("y2", y);
+}
+
+function getPinPosition(placeId) {
+    const pin = document.querySelector(
+        '.connection-pin[data-place-id="' + placeId + '"]'
+    );
+
+    const card = pin.closest(".destination-card");
+
+    return {
+        x: card.offsetLeft + card.offsetWidth / 2,
+        y: card.offsetTop - 3
+    };
+}
+
+function drawSavedStrings() {
+    const layer = document.getElementById("stringLayer");
+    layer.innerHTML = "";
+
+    getConnections().forEach(function(connection) {
+        const start = document.querySelector(
+            '.connection-pin[data-place-id="' + connection.from + '"]'
+        );
+
+        const end = document.querySelector(
+            '.connection-pin[data-place-id="' + connection.to + '"]'
+        );
+
+        if (!start || !end) return;
+
+        const a = getPinPosition(connection.from);
+        const b = getPinPosition(connection.to);
+
+        const line = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "line"
+        );
+
+        line.setAttribute("x1", a.x);
+        line.setAttribute("y1", a.y);
+        line.setAttribute("x2", b.x);
+        line.setAttribute("y2", b.y);
+        line.setAttribute("stroke", "#B52D2D");
+        line.setAttribute("stroke-width", "3");
+        line.setAttribute("stroke-linecap", "round");
+
+        layer.appendChild(line);
+    });
 }
