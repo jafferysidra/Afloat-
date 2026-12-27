@@ -703,7 +703,10 @@ function displayDestinations() {
     const board = document.getElementById("travelBoard");
     const destinations = getDestinations();
 
-    board.innerHTML = "";
+   board.querySelectorAll(".destination-card, .board-empty")
+    .forEach(function(element) {
+        element.remove();
+    });
 
     if (destinations.length === 0) {
         const message = document.createElement("p");
