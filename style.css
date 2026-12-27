@@ -1190,21 +1190,16 @@ footer {
 
 /* THE CORKBOARD */
 
+
 .travel-board {
     position: relative;
-    min-height: 1100px;
-    margin: 50px auto;
-    padding: 45px;
     width: 100%;
     max-width: 1600px;
-    display: block;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 30px;
-    overflow: auto;
     height: 750px;
-    display: block;
+    min-height: 750px;
+    margin: 50px auto;
+    padding: 0;
+    overflow: auto;
 
     background-color: #B99B76;
     background-image:
@@ -1215,6 +1210,7 @@ footer {
     border-radius: 8px;
     box-shadow: 0 12px 30px rgba(60, 48, 34, 0.2);
 }
+
 
 .board-empty {
     align-self: center;
@@ -1245,10 +1241,8 @@ footer {
 }
 
 .destination-card:hover {
-    transform: rotate(0deg) scale(1.04);
     z-index: 5;
 }
-
 .destination-card img {
     width: 100%;
     height: 150px;
@@ -1337,6 +1331,7 @@ footer {
 }
 /* RED STRING DRAWING LAYER */
 
+
 .string-layer {
     position: absolute;
     top: 0;
@@ -1347,6 +1342,7 @@ footer {
     pointer-events: none;
     overflow: visible;
 }
+
 
 .destination-card {
     z-index: 1;
