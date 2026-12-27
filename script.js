@@ -646,7 +646,58 @@ function saveDestination(name, category, note, photo) {
         alert("Your board storage is full. Try using a smaller photograph or deleting an old card.");
     }
 }
+function makeDraggable(card, place, index) {
+    const board = document.getElementById("travelBoard");
 
+    const defaultX = 40 + (index % 4) * 250;
+    const defaultY = 40 + Math.floor(index / 4) * 300;
+
+    card.style.left = (place.x ?? defaultX) + "px";
+    card.style.top = (place.y ?? defaultY) + "px";
+
+    let startX, startY, originalX, originalY;
+
+    card.addEventListener("pointerdown", function(event) {
+        if (event.target.closest("button")) return;
+
+        event.preventDefault();
+
+        startX = event.clientX;
+        startY = event.clientY;
+        originalX = parseFloat(card.style.left);
+        originalY = parseFloat(card.style.top);
+
+        card.style.cursor = "grabbing";
+        card.style.zIndex = 10;
+        card.setPointerCapture(event.pointerId);
+    });
+
+    card.addEventListener("pointermove", function(event) {
+        if (!card.hasPointerCapture(event.pointerId)) return;
+
+        const newX = originalX + event.clientX - startX;
+        const newY = originalY + event.clientY - startY;
+
+        card.style.left = Math.max(0, newX) + "px";
+        card.style.top = Math.max(0, newY) + "px";
+    });
+
+    card.addEventListener("pointerup", function(event) {
+        if (!card.hasPointerCapture(event.pointerId)) return;
+
+        place.x = parseFloat(card.style.left);
+        place.y = parseFloat(card.style.top);
+
+        localStorage.setItem(
+            "afloatPlaces",
+            JSON.stringify(getDestinations())
+        );
+
+        card.style.cursor = "grab";
+        card.style.zIndex = 1;
+        card.releasePointerCapture(event.pointerId);
+    });
+}
 function displayDestinations() {
     const board = document.getElementById("travelBoard");
     const destinations = getDestinations();
