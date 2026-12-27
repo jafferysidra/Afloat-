@@ -723,6 +723,13 @@ function displayDestinations() {
     destinations.forEach(function(place, index) {
         const card = document.createElement("div");
         card.className = "destination-card";
+        const pin = document.createElement("button");
+pin.className = "connection-pin";
+pin.type = "button";
+pin.title = "Click to connect a string";
+pin.setAttribute("aria-label", "Connect this destination with a string");
+
+card.appendChild(pin);
 
         if (place.photo) {
             const image = document.createElement("img");
