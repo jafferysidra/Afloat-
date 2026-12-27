@@ -1351,3 +1351,28 @@ footer {
 .destination-card {
     z-index: 1;
 }
+/* CLICKABLE RED PUSH PINS */
+
+.destination-card::before {
+    content: none;
+}
+
+.connection-pin {
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 13px;
+    height: 13px;
+    padding: 0;
+    border: 2px solid #8E211F;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #F5A19A, #C93632 65%);
+    box-shadow: 1px 3px 4px rgba(0, 0, 0, 0.3);
+    cursor: crosshair;
+    z-index: 5;
+}
+
+.connection-pin:hover {
+    transform: translateX(-50%) scale(1.2);
+}
