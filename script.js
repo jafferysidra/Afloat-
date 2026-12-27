@@ -792,6 +792,8 @@ function deleteDestination(id) {
     localStorage.setItem("afloatPlaces", JSON.stringify(updated));
     displayDestinations();
 }
+
+
 // =========================
 // RED STRING CONNECTIONS
 // =========================
@@ -803,11 +805,39 @@ function getConnections() {
     return JSON.parse(localStorage.getItem("afloatStrings") || "[]");
 }
 
+// Convert screen coordinates into SVG coordinates
+function getSVGPoint(clientX, clientY) {
+    const layer = document.getElementById("stringLayer");
+    const rect = layer.getBoundingClientRect();
+
+    return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+    };
+}
+
+// Find the exact centre of a pin
+function getPinPosition(placeId) {
+    const pin = document.querySelector(
+        '.connection-pin[data-place-id="' + placeId + '"]'
+    );
+
+    if (!pin) return null;
+
+    const rect = pin.getBoundingClientRect();
+
+    return getSVGPoint(
+        rect.left + rect.width / 2,
+        rect.top + rect.height / 2
+    );
+}
+
+// Start or finish a string
 function handlePinClick(placeId) {
     const board = document.getElementById("travelBoard");
     const layer = document.getElementById("stringLayer");
 
-    // First pin: start a string
+    // First pin selected
     if (selectedPin === null) {
         selectedPin = placeId;
 
@@ -828,13 +858,13 @@ function handlePinClick(placeId) {
         return;
     }
 
-    // Clicking the same pin cancels the string
+    // Same pin clicked: cancel
     if (selectedPin === placeId) {
         cancelString();
         return;
     }
 
-    // Second pin: complete the connection
+    // Second pin selected: save connection
     const connections = getConnections();
 
     connections.push({
@@ -842,12 +872,37 @@ function handlePinClick(placeId) {
         to: placeId
     });
 
-    localStorage.setItem("afloatStrings", JSON.stringify(connections));
+    try {
+        localStorage.setItem(
+            "afloatStrings",
+            JSON.stringify(connections)
+        );
+    } catch (error) {
+        alert("Could not save this connection.");
+        cancelString();
+        return;
+    }
 
     cancelString();
     drawSavedStrings();
 }
 
+// Move the unfinished string with the cursor
+function movePreviewString(event) {
+    if (!previewString || selectedPin === null) return;
+
+    const start = getPinPosition(selectedPin);
+    const end = getSVGPoint(event.clientX, event.clientY);
+
+    if (!start) return;
+
+    previewString.setAttribute("x1", start.x);
+    previewString.setAttribute("y1", start.y);
+    previewString.setAttribute("x2", end.x);
+    previewString.setAttribute("y2", end.y);
+}
+
+// Cancel an unfinished string
 function cancelString() {
     const board = document.getElementById("travelBoard");
 
@@ -861,63 +916,33 @@ function cancelString() {
     board.removeEventListener("pointermove", movePreviewString);
 }
 
-function movePreviewString(event) {
-    if (!previewString) return;
-
-    const board = document.getElementById("travelBoard");
-    const rect = board.getBoundingClientRect();
-
-    const x = event.clientX - rect.left + board.scrollLeft;
-    const y = event.clientY - rect.top + board.scrollTop;
-
-    const start = getPinPosition(selectedPin);
-
-    previewString.setAttribute("x1", start.x);
-    previewString.setAttribute("y1", start.y);
-    previewString.setAttribute("x2", x);
-    previewString.setAttribute("y2", y);
-}
-
-function getPinPosition(placeId) {
-    const pin = document.querySelector(
-        '.connection-pin[data-place-id="' + placeId + '"]'
-    );
-
-    const card = pin.closest(".destination-card");
-
-    return {
-        x: card.offsetLeft + card.offsetWidth / 2,
-        y: card.offsetTop - 3
-    };
-}
-
+// Draw all completed connections
 function drawSavedStrings() {
     const layer = document.getElementById("stringLayer");
-    layer.innerHTML = "";
+
+    // Remove old completed strings without deleting the preview
+    layer.querySelectorAll(".saved-connection").forEach(function(line) {
+        line.remove();
+    });
 
     getConnections().forEach(function(connection) {
-        const start = document.querySelector(
-            '.connection-pin[data-place-id="' + connection.from + '"]'
-        );
-
-        const end = document.querySelector(
-            '.connection-pin[data-place-id="' + connection.to + '"]'
-        );
+        const start = getPinPosition(connection.from);
+        const end = getPinPosition(connection.to);
 
         if (!start || !end) return;
-
-        const a = getPinPosition(connection.from);
-        const b = getPinPosition(connection.to);
 
         const line = document.createElementNS(
             "http://www.w3.org/2000/svg",
             "line"
         );
 
-        line.setAttribute("x1", a.x);
-        line.setAttribute("y1", a.y);
-        line.setAttribute("x2", b.x);
-        line.setAttribute("y2", b.y);
+        line.classList.add("saved-connection");
+
+        line.setAttribute("x1", start.x);
+        line.setAttribute("y1", start.y);
+        line.setAttribute("x2", end.x);
+        line.setAttribute("y2", end.y);
+
         line.setAttribute("stroke", "#B52D2D");
         line.setAttribute("stroke-width", "3");
         line.setAttribute("stroke-linecap", "round");
@@ -925,3 +950,4 @@ function drawSavedStrings() {
         layer.appendChild(line);
     });
 }
+
