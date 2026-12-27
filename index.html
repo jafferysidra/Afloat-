@@ -214,6 +214,71 @@
     </div>
 </section>
 
+<!-- MY TRAVEL BOARD -->
+
+<section id="placesSpace" class="places-space">
+
+    <div class="places-content">
+
+        <p class="welcome">MY LITTLE WORLD MAP</p>
+
+        <h2>Somewhere out there...</h2>
+
+        <p class="subtitle">
+            Every place has a story. Let's collect the ones
+            you've lived, dreamed of and hope to discover.
+        </p>
+
+        <div class="travel-controls">
+
+            <h3>Add a destination to your board</h3>
+
+            <input
+                type="text"
+                id="placeName"
+                placeholder="Destination name..."
+            >
+
+            <select id="placeCategory">
+                <option value="visited">Places I've been</option>
+                <option value="wishlist">Places I want to visit</option>
+                <option value="dream">Places I dream of living</option>
+                <option value="explore">Places I want to explore</option>
+            </select>
+
+            <textarea
+                id="placeNote"
+                placeholder="Add a little note about this place..."
+            ></textarea>
+
+            <label for="placePhoto">Choose a photograph</label>
+            <input type="file" id="placePhoto" accept="image/*">
+
+            <button onclick="addDestination()">
+                Pin it to my board
+            </button>
+
+        </div>
+
+        <div id="travelBoard" class="travel-board">
+            <p class="board-empty">
+                Your adventures will find their place here.
+            </p>
+        </div>
+
+        <p id="placesMessage"></p>
+
+        <p class="privacy-note">
+            Your board is stored in this browser on this device.
+            It is not encrypted. Avoid uploading private photographs.
+        </p>
+
+        <button onclick="closePlaces()">Close board</button>
+
+    </div>
+
+</section>
+
 <!-- CREATIVE SPACE -->
 <section id="creatingSpace" class="creative-space">
 
