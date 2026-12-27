@@ -1192,14 +1192,19 @@ footer {
 
 .travel-board {
     position: relative;
-    min-height: 500px;
+    min-height: 1100px;
     margin: 50px auto;
     padding: 45px;
-    display: flex;
+    width: 100%;
+    max-width: 1600px;
+    display: block;
     flex-wrap: wrap;
     align-items: flex-start;
     justify-content: center;
     gap: 30px;
+    overflow: auto;
+    height: 750px;
+    display: block;
 
     background-color: #B99B76;
     background-image:
