@@ -683,21 +683,29 @@ function makeDraggable(card, place, index) {
         drawSavedStrings();
     });
 
-    card.addEventListener("pointerup", function(event) {
-        if (!card.hasPointerCapture(event.pointerId)) return;
+   card.addEventListener("pointerup", function(event) {
+    if (!card.hasPointerCapture(event.pointerId)) return;
 
-        place.x = parseFloat(card.style.left);
-        place.y = parseFloat(card.style.top);
+    const updatedPlaces = getDestinations();
 
-        localStorage.setItem(
-            "afloatPlaces",
-            JSON.stringify(getDestinations())
-        );
-
-        card.style.cursor = "grab";
-        card.style.zIndex = 1;
-        card.releasePointerCapture(event.pointerId);
+    const movedPlace = updatedPlaces.find(function(item) {
+        return item.id === place.id;
     });
+
+    if (movedPlace) {
+        movedPlace.x = parseFloat(card.style.left);
+        movedPlace.y = parseFloat(card.style.top);
+    }
+
+    localStorage.setItem(
+        "afloatPlaces",
+        JSON.stringify(updatedPlaces)
+    );
+
+    card.style.cursor = "grab";
+    card.style.zIndex = 1;
+    card.releasePointerCapture(event.pointerId);
+});
 }
 function displayDestinations() {
     const board = document.getElementById("travelBoard");
