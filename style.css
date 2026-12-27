@@ -1307,3 +1307,23 @@ footer {
         padding: 20px;
     }
 }
+/* RED PUSH PINS */
+
+.destination-card::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 35% 30%,
+        #F5A19A 0 12%,
+        #C93632 40%,
+        #8E211F 80%
+    );
+    box-shadow: 1px 3px 5px rgba(0, 0, 0, 0.3);
+    z-index: 3;
+}
