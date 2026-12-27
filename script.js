@@ -557,3 +557,169 @@ for (let i = 1; i <= 3; i++) {
             "Your thoughts are being saved...";
     });
 }
+
+// =========================
+// MY TRAVEL BOARD
+// =========================
+
+function getDestinations() {
+    return JSON.parse(localStorage.getItem("afloatPlaces") || "[]");
+}
+
+function openPlaces() {
+    document.getElementById("placesSpace").style.display = "block";
+    displayDestinations();
+
+    document.getElementById("placesSpace").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function closePlaces() {
+    document.getElementById("placesSpace").style.display = "none";
+}
+
+function addDestination() {
+    const name = document.getElementById("placeName").value.trim();
+    const category = document.getElementById("placeCategory").value;
+    const note = document.getElementById("placeNote").value.trim();
+    const photoInput = document.getElementById("placePhoto");
+    const file = photoInput.files[0];
+
+    if (!name) {
+        alert("Please enter a destination name.");
+        return;
+    }
+
+    if (file && !file.type.startsWith("image/")) {
+        alert("Please choose an image file.");
+        return;
+    }
+
+    if (file && file.size > 3 * 1024 * 1024) {
+        alert("Please choose an image smaller than 3 MB.");
+        return;
+    }
+
+    if (file) {
+        const reader = new FileReader();
+
+        reader.onload = function(event) {
+            saveDestination(name, category, note, event.target.result);
+        };
+
+        reader.onerror = function() {
+            alert("The photograph couldn't be read. Please try again.");
+        };
+
+        reader.readAsDataURL(file);
+    } else {
+        saveDestination(name, category, note, "");
+    }
+}
+
+function saveDestination(name, category, note, photo) {
+    const destinations = getDestinations();
+
+    destinations.push({
+        id: Date.now(),
+        name: name,
+        category: category,
+        note: note,
+        photo: photo
+    });
+
+    try {
+        localStorage.setItem("afloatPlaces", JSON.stringify(destinations));
+
+        document.getElementById("placeName").value = "";
+        document.getElementById("placeNote").value = "";
+        document.getElementById("placePhoto").value = "";
+
+        document.getElementById("placesMessage").textContent =
+            "Your destination has been pinned to the board!";
+
+        displayDestinations();
+
+    } catch (error) {
+        alert("Your board storage is full. Try using a smaller photograph or deleting an old card.");
+    }
+}
+
+function displayDestinations() {
+    const board = document.getElementById("travelBoard");
+    const destinations = getDestinations();
+
+    board.innerHTML = "";
+
+    if (destinations.length === 0) {
+        const message = document.createElement("p");
+        message.className = "board-empty";
+        message.textContent =
+            "Your adventures will find their place here.";
+        board.appendChild(message);
+        return;
+    }
+
+    const categoryNames = {
+        visited: "Places I've been",
+        wishlist: "Want to visit",
+        dream: "Dream of living",
+        explore: "Want to explore"
+    };
+
+    destinations.forEach(function(place) {
+        const card = document.createElement("div");
+        card.className = "destination-card";
+
+        if (place.photo) {
+            const image = document.createElement("img");
+            image.src = place.photo;
+            image.alt = "Photograph of " + place.name;
+            card.appendChild(image);
+        } else {
+            const placeholder = document.createElement("div");
+            placeholder.style.height = "150px";
+            placeholder.style.background = "#E8EEEA";
+            placeholder.style.display = "grid";
+            placeholder.style.placeItems = "center";
+            placeholder.textContent = "✈";
+            placeholder.style.fontSize = "35px";
+            card.appendChild(placeholder);
+        }
+
+        const title = document.createElement("h4");
+        title.textContent = place.name;
+
+        const note = document.createElement("p");
+        note.textContent = place.note;
+
+        const category = document.createElement("span");
+        category.className = "destination-category";
+        category.textContent = categoryNames[place.category] || "My destination";
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "destination-delete";
+        deleteButton.textContent = "Remove pin";
+        deleteButton.onclick = function() {
+            deleteDestination(place.id);
+        };
+
+        card.append(title, note, category, deleteButton);
+        board.appendChild(card);
+    });
+}
+
+function deleteDestination(id) {
+    if (!confirm("Remove this destination from your board?")) {
+        return;
+    }
+
+    const updated = getDestinations().filter(function(place) {
+        return place.id !== id;
+    });
+
+    localStorage.setItem("afloatPlaces", JSON.stringify(updated));
+    displayDestinations();
+}
