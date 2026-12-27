@@ -514,3 +514,46 @@ function openWhiteboard() {
         block: "start"
     });
 }
+
+function openPeople() {
+    const section = document.getElementById("peopleSpace");
+
+    for (let i = 1; i <= 3; i++) {
+        document.getElementById("people" + i).value =
+            localStorage.getItem("afloatPeople" + i) || "";
+    }
+
+    document.getElementById("peopleMessage").textContent = "";
+    section.style.display = "block";
+
+    section.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+function closePeople() {
+    document.getElementById("peopleSpace").style.display = "none";
+}
+
+function savePeople() {
+    for (let i = 1; i <= 3; i++) {
+        const answer = document.getElementById("people" + i).value;
+        localStorage.setItem("afloatPeople" + i, answer);
+    }
+
+    document.getElementById("peopleMessage").textContent =
+        "Your thoughts have been saved on this device.";
+}
+
+// Automatically save answers as you type
+for (let i = 1; i <= 3; i++) {
+    const question = document.getElementById("people" + i);
+
+    question.addEventListener("input", function() {
+        localStorage.setItem("afloatPeople" + i, this.value);
+
+        document.getElementById("peopleMessage").textContent =
+            "Your thoughts are being saved...";
+    });
+}
