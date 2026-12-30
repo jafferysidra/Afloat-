@@ -1503,3 +1503,285 @@ footer {
         height: 135px;
     }
 }
+
+/* MEMORY LIBRARY - UPRIGHT BOOK SPINES */
+
+.shelf-books {
+    height: 180px;
+    display: flex;
+    align-items: flex-end;
+    gap: 7px;
+    padding: 0 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.memory-book {
+    flex: 0 0 55px;
+    height: 145px;
+    padding: 8px 5px;
+    border: none;
+    border-left: 3px solid rgba(0,0,0,0.25);
+    border-right: 2px solid rgba(255,255,255,0.15);
+    border-radius: 3px 5px 2px 2px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+    box-shadow:
+        inset 5px 0 8px rgba(0,0,0,0.2),
+        inset -3px 0 5px rgba(255,255,255,0.12),
+        3px 2px 5px rgba(0,0,0,0.2);
+
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.memory-book:hover {
+    transform: translateY(-9px);
+    filter: brightness(1.12);
+}
+
+.memory-book::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    bottom: 7px;
+    left: 5px;
+    width: 2px;
+    background: rgba(255,255,255,0.18);
+}
+
+.memory-book::after {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+    right: 5px;
+    height: 3px;
+    background: rgba(0,0,0,0.15);
+}
+
+.memory-book span {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    color: #F8EBD6;
+    text-align: center;
+    max-height: 125px;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    line-height: 1.2;
+}
+
+/* OPEN BOOK */
+
+.memory-reader {
+    display: none;
+    max-width: 950px;
+    margin: 60px auto 30px;
+    animation: journal-appear 0.5s ease;
+}
+
+.reader-heading {
+    margin-bottom: 25px;
+}
+
+.reader-heading h2 {
+    font-family: Georgia, serif;
+    color: #405A60;
+    font-weight: normal;
+}
+
+.open-memory-book {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 850px;
+    min-height: 390px;
+    margin: auto;
+    padding: 18px;
+    background: #76543B;
+    border-radius: 8px;
+    box-shadow: 0 15px 30px rgba(50,35,20,0.25);
+    gap: 3px;
+}
+
+.memory-page {
+    position: relative;
+    min-width: 0;
+    padding: 35px 28px;
+    box-sizing: border-box;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(119,76,43,0.22),
+            transparent 12%,
+            transparent 88%,
+            rgba(119,76,43,0.18)
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 28px,
+            rgba(150,112,77,0.08) 29px
+        ),
+        #F1E3C8;
+
+    box-shadow:
+        inset 0 0 15px rgba(112,70,35,0.22),
+        inset 0 0 4px rgba(92,54,27,0.3);
+}
+
+/* Aged parchment edges */
+
+.left-page {
+    border-radius: 5px 0 0 5px;
+    background:
+        linear-gradient(
+            90deg,
+            #C5A27A,
+            #E9D7B6 7%,
+            transparent 18%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(132,85,48,0.22),
+            transparent 12%,
+            transparent 90%,
+            rgba(132,85,48,0.16)
+        ),
+        #F1E3C8;
+}
+
+.right-page {
+    border-radius: 0 5px 5px 0;
+    background:
+        linear-gradient(
+            270deg,
+            #C5A27A,
+            #E9D7B6 7%,
+            transparent 18%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(132,85,48,0.22),
+            transparent 12%,
+            transparent 90%,
+            rgba(132,85,48,0.16)
+        ),
+        #F1E3C8;
+}
+
+.left-page h3 {
+    font-family: Georgia, serif;
+    color: #76543B;
+    font-size: 25px;
+    font-weight: normal;
+    text-align: center;
+    margin-top: 65px;
+}
+
+.page-decoration {
+    text-align: center;
+    color: #A77D5C;
+    font-size: 25px;
+}
+
+.page-intro {
+    color: #8B755F;
+    font-family: Georgia, serif;
+    font-style: italic;
+    text-align: center;
+    line-height: 1.8;
+    margin-top: 30px;
+}
+
+.page-number {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #9B8066;
+    font-size: 12px;
+}
+
+#memoryWriting {
+    width: 100%;
+    height: 100%;
+    min-height: 310px;
+    box-sizing: border-box;
+    resize: vertical;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #66513F;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 2;
+}
+
+#memoryWriting::placeholder {
+    color: #A38D75;
+    font-style: italic;
+}
+
+.memory-save-message {
+    color: #64868A;
+    font-size: 13px;
+    margin: 15px;
+}
+
+.reader-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.reader-controls button,
+.close-reader {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 22px;
+    background: #56777D;
+    color: white;
+    cursor: pointer;
+}
+
+.reader-controls button:hover,
+.close-reader:hover {
+    background: #405A60;
+}
+
+.close-reader {
+    background: #A77D5C;
+}
+
+@media (max-width: 600px) {
+    .open-memory-book {
+        padding: 9px;
+        min-height: 330px;
+    }
+
+    .memory-page {
+        padding: 22px 13px;
+    }
+
+    .left-page h3 {
+        font-size: 19px;
+    }
+
+    #memoryWriting {
+        font-size: 14px;
+        min-height: 280px;
+    }
+
+    .memory-book {
+        flex-basis: 45px;
+    }
+}
