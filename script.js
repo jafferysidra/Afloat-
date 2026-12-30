@@ -959,3 +959,95 @@ function drawSavedStrings() {
     });
 }
 
+
+/* MEMORY LIBRARY */
+
+function getMemoryBooks() {
+    return JSON.parse(
+        localStorage.getItem("afloatMemoryBooks") || "[]"
+    );
+}
+
+function showBookForm() {
+    document.getElementById("bookForm").style.display = "block";
+    document.getElementById("bookName").focus();
+}
+
+function hideBookForm() {
+    document.getElementById("bookForm").style.display = "none";
+    document.getElementById("bookName").value = "";
+}
+
+function createMemoryBook() {
+    const name = document.getElementById("bookName").value.trim();
+    const colour = document.getElementById("bookColour").value;
+
+    if (!name) {
+        document.getElementById("bookMessage").textContent =
+            "Please enter a name first.";
+        return;
+    }
+
+    const books = getMemoryBooks();
+
+    books.push({
+        id: Date.now(),
+        name: name,
+        colour: colour
+    });
+
+    try {
+        localStorage.setItem("afloatMemoryBooks", JSON.stringify(books));
+
+        document.getElementById("bookMessage").textContent = "";
+
+        hideBookForm();
+        displayMemoryBooks();
+
+    } catch (error) {
+        document.getElementById("bookMessage").textContent =
+            "Couldn't save your book. Your browser storage may be full.";
+    }
+}
+
+function displayMemoryBooks() {
+    const books = getMemoryBooks();
+
+    const shelves = [
+        document.getElementById("shelf1"),
+        document.getElementById("shelf2"),
+        document.getElementById("shelf3")
+    ];
+
+    shelves.forEach(function(shelf) {
+        shelf.innerHTML = "";
+    });
+
+    books.forEach(function(book, index) {
+        const shelf = shelves[index % 3];
+
+        const bookElement = document.createElement("div");
+        bookElement.className = "memory-book";
+        bookElement.style.background = `
+            linear-gradient(
+                100deg,
+                rgba(0,0,0,0.2),
+                transparent 25%,
+                rgba(255,255,255,0.08) 50%,
+                rgba(0,0,0,0.12)
+            ),
+            ${book.colour}
+        `;
+
+        const name = document.createElement("span");
+        name.textContent = book.name;
+
+        bookElement.appendChild(name);
+        shelf.appendChild(bookElement);
+    });
+
+    document.getElementById("libraryEmpty").style.display =
+        books.length === 0 ? "block" : "none";
+}
+
+displayMemoryBooks();
