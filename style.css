@@ -1025,17 +1025,15 @@ footer {
    PEOPLE & CONNECTIONS
 ========================= */
 
+
+/* MEMORY LIBRARY SECTION */
+
 .people-space {
     display: none;
-    padding: 80px 20px;
+    padding: 60px 20px;
     background: #E9EDE5;
     text-align: center;
     animation: journal-appear 0.6s ease;
-}
-
-.people-content {
-    max-width: 750px;
-    margin: auto;
 }
 
 .people-space h2 {
@@ -1045,66 +1043,9 @@ footer {
     margin-bottom: 18px;
 }
 
-.people-question {
-    text-align: left;
-    margin-bottom: 25px;
-    padding: 28px;
-    background: #F8F6EF;
-    border: 1px solid #D8E1D9;
-    border-radius: 15px;
-}
-
-.people-question h3 {
-    color: #56777D;
-    font-size: 20px;
-    font-weight: normal;
-    margin-bottom: 10px;
-}
-
-.people-question p {
-    font-family: Arial, sans-serif;
-    font-size: 13px;
-    color: #82918C;
-    line-height: 1.7;
-    margin-bottom: 15px;
-}
-
-.people-question textarea {
-    width: 100%;
-    min-height: 120px;
-    padding: 18px;
-    border: 1px solid #C8D5CA;
-    border-radius: 12px;
-    background: #FAF9F4;
-    color: #405A60;
-    font-family: Georgia, serif;
-    font-size: 15px;
-    line-height: 1.8;
-    resize: vertical;
-    outline: none;
-}
-
-.people-question textarea:focus {
-    border-color: #829E94;
-    box-shadow: 0 0 0 3px rgba(130, 158, 148, 0.12);
-}
-
-#peopleMessage {
-    margin-top: 18px;
-    color: #64868A;
-    font-family: Arial, sans-serif;
-    font-size: 13px;
-}
-
 @media (prefers-reduced-motion: reduce) {
     .people-space {
         animation: none;
-    }
-}
-
-@media (max-width: 600px) {
-    .people-question {
-        padding: 20px;
     }
 }
 
