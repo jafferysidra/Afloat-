@@ -1372,3 +1372,193 @@ footer {
 .connection-pin:hover {
     transform: translateX(-50%) scale(1.2);
 }
+
+/* MEMORY LIBRARY */
+
+.memory-library {
+    max-width: 1050px;
+    margin: 60px auto;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.memory-library h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    color: #405A60;
+    margin: 15px 0;
+}
+
+.bookshelf {
+    max-width: 900px;
+    margin: 55px auto 20px;
+    padding: 25px 25px 10px;
+    background: #E8D9C5;
+    border: 8px solid #A77D5C;
+    border-radius: 8px;
+    box-shadow: 0 12px 25px rgba(60, 48, 34, 0.15);
+}
+
+.library-shelf {
+    position: relative;
+    min-height: 195px;
+    margin-bottom: 18px;
+}
+
+.shelf-books {
+    height: 180px;
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 0 8px 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.shelf-wood {
+    height: 13px;
+    width: 100%;
+    background: linear-gradient(
+        to bottom,
+        #C49A70,
+        #956A48
+    );
+    border-radius: 3px;
+    box-shadow: 0 5px 5px rgba(70, 45, 25, 0.2);
+}
+
+.memory-book {
+    flex: 0 0 105px;
+    height: 155px;
+    border-radius: 4px 7px 7px 4px;
+    padding: 12px 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-sizing: border-box;
+    color: #F8EBD6;
+    box-shadow:
+        inset 5px 0 7px rgba(0, 0, 0, 0.18),
+        inset -2px 0 4px rgba(255, 255, 255, 0.15),
+        3px 4px 7px rgba(0, 0, 0, 0.2);
+    border-left: 5px solid rgba(0, 0, 0, 0.17);
+}
+
+.memory-book::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 8px;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.17);
+}
+
+.memory-book span {
+    font-family: Georgia, serif;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.library-empty {
+    color: #7B8983;
+    font-style: italic;
+    margin: 20px 0;
+}
+
+.add-book-button {
+    background: #56777D;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 15px;
+}
+
+.add-book-button:hover {
+    background: #405A60;
+}
+
+.book-form {
+    display: none;
+    max-width: 420px;
+    margin: 25px auto;
+    padding: 25px;
+    background: #FFFCF5;
+    border: 1px solid #DED3C2;
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 8px 20px rgba(60, 48, 34, 0.08);
+}
+
+.book-form h3 {
+    font-family: Georgia, serif;
+    color: #405A60;
+    text-align: center;
+}
+
+.book-form label {
+    display: block;
+    margin: 15px 0 7px;
+    color: #526B68;
+}
+
+.book-form input,
+.book-form select {
+    width: 100%;
+    padding: 11px;
+    box-sizing: border-box;
+    border: 1px solid #D6CBB9;
+    border-radius: 7px;
+    background: white;
+    font-family: inherit;
+}
+
+.book-form-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.book-form-buttons button,
+.close-library {
+    padding: 10px 17px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    background: #56777D;
+    color: white;
+}
+
+.book-form-buttons button:last-child {
+    background: #D8D0C3;
+    color: #405A60;
+}
+
+.close-library {
+    margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+    .bookshelf {
+        padding: 15px 10px;
+    }
+
+    .memory-library h2 {
+        font-size: 30px;
+    }
+
+    .shelf-books {
+        gap: 8px;
+    }
+
+    .memory-book {
+        flex-basis: 85px;
+        height: 135px;
+    }
+}
