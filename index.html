@@ -254,26 +254,38 @@
 
     <div class="open-memory-book">
 
-        <div class="memory-page left-page">
-            <p class="page-decoration">✦</p>
-            <h3 id="pageBookTitle">A collection of memories</h3>
-            <p class="page-intro">
-                Every person leaves a little something
-                in the pages of our lives.
-            </p>
-            <p id="pageNumber" class="page-number">Page 1</p>
+    <!-- LEFT PAGE -->
+    <div class="memory-page left-page">
+
+        <p class="page-decoration">✦</p>
+
+        <div id="previousMemoryText" class="previous-memory-text">
+            Every person leaves a little something
+            in the pages of our lives.
         </div>
 
-        <div class="memory-page right-page">
-            <textarea
-                id="memoryWriting"
-                placeholder="Write a memory, a little story, or anything you'd like to keep..."
-                oninput="saveCurrentMemoryPage()"
-            ></textarea>
-        </div>
+        <p id="leftPageNumber" class="page-number">
+            A little introduction
+        </p>
 
     </div>
 
+    <!-- RIGHT PAGE -->
+    <div class="memory-page right-page">
+
+        <textarea
+            id="memoryWriting"
+            placeholder="Write a memory, a little story, or anything you'd like to keep..."
+            oninput="saveCurrentMemoryPage()"
+        ></textarea>
+
+        <p id="pageNumber" class="page-number">
+            Page 1
+        </p>
+
+    </div>
+
+</div>
     <p id="memorySaveMessage" class="memory-save-message">
         Your memories are saved in this browser.
     </p>
