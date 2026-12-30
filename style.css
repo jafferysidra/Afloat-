@@ -2343,3 +2343,122 @@ footer {
         transition: none;
     }
 }
+
+/* =========================
+   ANTIQUE LIBRARY ATMOSPHERE
+========================= */
+
+.people-space {
+    background:
+        radial-gradient(
+            ellipse at 50% 35%,
+            rgba(190, 145, 91, 0.18),
+            transparent 65%
+        ),
+        linear-gradient(
+            135deg,
+            #E2D5C0,
+            #D5C4A9,
+            #E9DECB
+        );
+}
+
+/* Library heading */
+
+.memory-library h2 {
+    color: #493629;
+    font-family: Georgia, serif;
+    letter-spacing: 1px;
+}
+
+.memory-library .welcome {
+    color: #97734D;
+    letter-spacing: 4px;
+    font-size: 11px;
+}
+
+.memory-library .subtitle {
+    color: #76604A;
+    font-family: Georgia, serif;
+    line-height: 1.9;
+}
+
+/* Bookshelf background */
+
+.bookshelf {
+    position: relative;
+    padding: 28px 20px;
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 235, 196, 0.12),
+            transparent 55%
+        ),
+        #5A4030;
+
+    box-shadow:
+        0 18px 35px rgba(48, 31, 19, 0.25),
+        inset 0 0 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Shelf wood */
+
+.shelf-wood {
+    background:
+        linear-gradient(
+            to bottom,
+            #B38A5D,
+            #805A3B 45%,
+            #503726
+        );
+
+    box-shadow:
+        0 8px 12px rgba(25, 15, 8, 0.3),
+        inset 0 3px 4px rgba(255, 231, 188, 0.25);
+}
+
+/* Empty library message */
+
+.library-empty {
+    color: #765C43;
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+
+/* Add book button */
+
+.add-book-button {
+    background: #705039;
+    color: #F6E9D1;
+    border: 1px solid #A98253;
+    padding: 12px 25px;
+    border-radius: 3px;
+    font-family: Georgia, serif;
+    transition: 0.25s ease;
+}
+
+.add-book-button:hover {
+    background: #493629;
+    transform: translateY(-2px);
+}
+
+/* Library privacy note */
+
+.privacy-note {
+    color: #806B55;
+    font-family: Georgia, serif;
+}
+
+/* Subtle vintage details */
+
+.bookshelf::before {
+    content: "✦  THE COLLECTION OF MEMORIES  ✦";
+    display: block;
+    color: #D7B77E;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    padding-bottom: 22px;
+}
