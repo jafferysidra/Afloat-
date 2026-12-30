@@ -2002,3 +2002,70 @@ footer {
         flex-basis: 45px;
     }
 }
+
+/* MEMORY BOOK PAGE CONTENT */
+
+.previous-memory-text {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #514437;
+    min-height: 300px;
+    padding: 15px 5px;
+}
+
+.right-page {
+    position: relative;
+}
+
+.right-page textarea {
+    box-sizing: border-box;
+    padding-bottom: 35px;
+}
+
+.right-page .page-number {
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* PAGE TURN ANIMATION */
+
+.open-memory-book.turn-next .right-page {
+    animation: turnNext 0.65s ease-in-out;
+}
+
+.open-memory-book.turn-previous .left-page {
+    animation: turnPrevious 0.65s ease-in-out;
+}
+
+@keyframes turnNext {
+    0% {
+        transform: rotateY(0deg);
+    }
+    40% {
+        transform: rotateY(-35deg);
+    }
+    70% {
+        transform: rotateY(12deg);
+    }
+    100% {
+        transform: rotateY(0deg);
+    }
+}
+
+@keyframes turnPrevious {
+    0% {
+        transform: rotateY(0deg);
+    }
+    40% {
+        transform: rotateY(35deg);
+    }
+    70% {
+        transform: rotateY(-12deg);
+    }
+    100% {
+        transform: rotateY(0deg);
+    }
+}
