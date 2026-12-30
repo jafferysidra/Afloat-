@@ -1134,30 +1134,15 @@ function displayMemoryBooks() {
     ];
 
     shelves.forEach(function(shelf) {
-        shelf.innerHTML = "";
+        if (shelf) {
+            shelf.innerHTML = "";
+        }
     });
 
     books.forEach(function(book, index) {
         const shelf = shelves[index % 3];
 
-        
-displayMemoryBooks();
-
-function displayMemoryBooks() {
-    const books = getMemoryBooks();
-
-    const shelves = [
-        document.getElementById("shelf1"),
-        document.getElementById("shelf2"),
-        document.getElementById("shelf3")
-    ];
-
-    shelves.forEach(function(shelf) {
-        shelf.innerHTML = "";
-    });
-
-    books.forEach(function(book, index) {
-        const shelf = shelves[index % 3];
+        if (!shelf) return;
 
         const bookElement = document.createElement("button");
         bookElement.type = "button";
@@ -1189,8 +1174,12 @@ function displayMemoryBooks() {
         shelf.appendChild(bookElement);
     });
 
-    document.getElementById("libraryEmpty").style.display =
-        books.length === 0 ? "block" : "none";
+    const emptyMessage = document.getElementById("libraryEmpty");
+
+    if (emptyMessage) {
+        emptyMessage.style.display =
+            books.length === 0 ? "block" : "none";
+    }
 }
 
 displayMemoryBooks();
