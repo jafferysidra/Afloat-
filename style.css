@@ -2169,3 +2169,177 @@ footer {
         transform: rotateY(0deg);
     }
 }
+
+/* =========================
+   ANTIQUE MEMORY BOOKSHELF
+========================= */
+
+.bookshelf {
+    max-width: 950px;
+    margin: 45px auto;
+    padding: 20px;
+}
+
+/* Individual shelves */
+
+.library-shelf {
+    position: relative;
+    min-height: 175px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 15px 15px 0;
+    margin-bottom: 18px;
+}
+
+.shelf-books {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    width: 100%;
+    min-height: 150px;
+    padding-bottom: 8px;
+}
+
+/* Wooden shelf */
+
+.shelf-wood {
+    height: 17px;
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border-radius: 3px;
+
+    background: linear-gradient(
+        to bottom,
+        #A77B53,
+        #765238 45%,
+        #543B2B
+    );
+
+    box-shadow:
+        0 7px 12px rgba(45, 30, 18, 0.2),
+        inset 0 3px 3px rgba(255, 230, 190, 0.2);
+}
+
+/* Hardcover books */
+
+.memory-book {
+    position: relative;
+    width: 76px;
+    min-width: 76px;
+    padding: 12px 7px;
+    border: none;
+    border-left: 5px solid rgba(0, 0, 0, 0.2);
+    border-right: 2px solid rgba(255, 255, 255, 0.13);
+    border-radius: 4px 7px 3px 3px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #F4E5BD;
+    cursor: pointer;
+
+    box-shadow:
+        3px 3px 5px rgba(30, 20, 10, 0.25),
+        inset 2px 0 3px rgba(255, 255, 255, 0.12);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* Gold lettering */
+
+.memory-book span {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+    overflow-wrap: anywhere;
+
+    color: #F2DDA8;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Decorative spine details */
+
+.memory-book::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 7px;
+    right: 7px;
+
+    border-top: 1px solid rgba(226, 194, 135, 0.65);
+    border-bottom: 1px solid rgba(226, 194, 135, 0.65);
+
+    pointer-events: none;
+}
+
+.memory-book::after {
+    content: "✦";
+    position: absolute;
+    top: 23px;
+    left: 0;
+    right: 0;
+
+    color: rgba(235, 207, 151, 0.8);
+    font-size: 11px;
+    text-align: center;
+
+    pointer-events: none;
+}
+
+/* Hover effect */
+
+.memory-book:hover {
+    transform: translateY(-9px);
+    box-shadow:
+        5px 10px 12px rgba(30, 20, 10, 0.25),
+        inset 2px 0 3px rgba(255, 255, 255, 0.12);
+}
+
+/* Keyboard accessibility */
+
+.memory-book:focus-visible {
+    outline: 2px solid #D6B77B;
+    outline-offset: 4px;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+    .bookshelf {
+        padding: 8px;
+    }
+
+    .library-shelf {
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+
+    .shelf-books {
+        gap: 6px;
+    }
+
+    .memory-book {
+        width: 62px;
+        min-width: 62px;
+    }
+
+    .memory-book span {
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .memory-book {
+        transition: none;
+    }
+}
