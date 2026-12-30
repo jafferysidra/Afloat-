@@ -516,62 +516,18 @@ function openWhiteboard() {
 }
 
 
+
 function openPeople() {
     const section = document.getElementById("peopleSpace");
 
-    
-function displayMemoryBooks() {
-    const books = getMemoryBooks();
+    displayMemoryBooks();
 
-    const shelves = [
-        document.getElementById("shelf1"),
-        document.getElementById("shelf2"),
-        document.getElementById("shelf3")
-    ];
+    section.style.display = "block";
 
-    shelves.forEach(function(shelf) {
-        shelf.innerHTML = "";
+    section.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
     });
-
-    books.forEach(function(book, index) {
-        const shelf = shelves[index % 3];
-
-        const bookElement = document.createElement("button");
-        bookElement.type = "button";
-        bookElement.className = "memory-book";
-        bookElement.style.background = `
-            linear-gradient(
-                100deg,
-                rgba(0,0,0,0.25),
-                transparent 35%,
-                rgba(255,255,255,0.1) 65%,
-                rgba(0,0,0,0.15)
-            ),
-            ${book.colour}
-        `;
-
-        bookElement.style.height =
-            (130 + (index % 3) * 12) + "px";
-
-        bookElement.setAttribute(
-            "aria-label",
-            "Open the memory book for " + book.name
-        );
-
-        const name = document.createElement("span");
-        name.textContent = book.name;
-
-        bookElement.appendChild(name);
-
-        bookElement.addEventListener("click", function() {
-            openMemoryBook(book.id);
-        });
-
-        shelf.appendChild(bookElement);
-    });
-
-    document.getElementById("libraryEmpty").style.display =
-        books.length === 0 ? "block" : "none";
 }
 
     
@@ -1184,23 +1140,52 @@ function displayMemoryBooks() {
     books.forEach(function(book, index) {
         const shelf = shelves[index % 3];
 
-        const bookElement = document.createElement("div");
+        
+displayMemoryBooks();
+
+function displayMemoryBooks() {
+    const books = getMemoryBooks();
+
+    const shelves = [
+        document.getElementById("shelf1"),
+        document.getElementById("shelf2"),
+        document.getElementById("shelf3")
+    ];
+
+    shelves.forEach(function(shelf) {
+        shelf.innerHTML = "";
+    });
+
+    books.forEach(function(book, index) {
+        const shelf = shelves[index % 3];
+
+        const bookElement = document.createElement("button");
+        bookElement.type = "button";
         bookElement.className = "memory-book";
+
         bookElement.style.background = `
             linear-gradient(
                 100deg,
-                rgba(0,0,0,0.2),
-                transparent 25%,
-                rgba(255,255,255,0.08) 50%,
-                rgba(0,0,0,0.12)
+                rgba(0,0,0,0.25),
+                transparent 35%,
+                rgba(255,255,255,0.1) 65%,
+                rgba(0,0,0,0.15)
             ),
             ${book.colour}
         `;
+
+        bookElement.style.height =
+            (130 + (index % 3) * 12) + "px";
 
         const name = document.createElement("span");
         name.textContent = book.name;
 
         bookElement.appendChild(name);
+
+        bookElement.addEventListener("click", function() {
+            openMemoryBook(book.id);
+        });
+
         shelf.appendChild(bookElement);
     });
 
