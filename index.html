@@ -242,10 +242,58 @@
             <p id="bookMessage"></p>
 
         </div>
+        
+<!-- OPEN BOOK READER -->
+
+<div id="memoryReader" class="memory-reader">
+
+    <div class="reader-heading">
+        <p class="welcome">A STORY KEPT SAFE</p>
+        <h2 id="readerBookName">Someone's story</h2>
+    </div>
+
+    <div class="open-memory-book">
+
+        <div class="memory-page left-page">
+            <p class="page-decoration">✦</p>
+            <h3 id="pageBookTitle">A collection of memories</h3>
+            <p class="page-intro">
+                Every person leaves a little something
+                in the pages of our lives.
+            </p>
+            <p id="pageNumber" class="page-number">Page 1</p>
+        </div>
+
+        <div class="memory-page right-page">
+            <textarea
+                id="memoryWriting"
+                placeholder="Write a memory, a little story, or anything you'd like to keep..."
+                oninput="saveCurrentMemoryPage()"
+            ></textarea>
+        </div>
+
+    </div>
+
+    <p id="memorySaveMessage" class="memory-save-message">
+        Your memories are saved in this browser.
+    </p>
+
+    <div class="reader-controls">
+        <button onclick="changeMemoryPage(-1)">Previous page</button>
+        <button onclick="addMemoryPage()">+ Add page</button>
+        <button onclick="changeMemoryPage(1)">Next page</button>
+    </div>
+
+    <button class="close-reader" onclick="closeMemoryBook()">
+        Close book
+    </button>
+
+</div>
+
 
         <p class="privacy-note">
             Your books are stored in this browser on this device.
-            They are not encrypted or password-protected.
+            They are not encrypted or password-protected :))
         </p>
 
         <button class="close-library" onclick="closePeople()">
