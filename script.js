@@ -519,16 +519,198 @@ function openWhiteboard() {
 function openPeople() {
     const section = document.getElementById("peopleSpace");
 
-    displayMemoryBooks();
+    
+function displayMemoryBooks() {
+    const books = getMemoryBooks();
 
-    section.style.display = "block";
+    const shelves = [
+        document.getElementById("shelf1"),
+        document.getElementById("shelf2"),
+        document.getElementById("shelf3")
+    ];
 
-    section.scrollIntoView({
+    shelves.forEach(function(shelf) {
+        shelf.innerHTML = "";
+    });
+
+    books.forEach(function(book, index) {
+        const shelf = shelves[index % 3];
+
+        const bookElement = document.createElement("button");
+        bookElement.type = "button";
+        bookElement.className = "memory-book";
+        bookElement.style.background = `
+            linear-gradient(
+                100deg,
+                rgba(0,0,0,0.25),
+                transparent 35%,
+                rgba(255,255,255,0.1) 65%,
+                rgba(0,0,0,0.15)
+            ),
+            ${book.colour}
+        `;
+
+        bookElement.style.height =
+            (130 + (index % 3) * 12) + "px";
+
+        bookElement.setAttribute(
+            "aria-label",
+            "Open the memory book for " + book.name
+        );
+
+        const name = document.createElement("span");
+        name.textContent = book.name;
+
+        bookElement.appendChild(name);
+
+        bookElement.addEventListener("click", function() {
+            openMemoryBook(book.id);
+        });
+
+        shelf.appendChild(bookElement);
+    });
+
+    document.getElementById("libraryEmpty").style.display =
+        books.length === 0 ? "block" : "none";
+}
+
+    
+/* OPEN AND WRITE MEMORY BOOKS */
+
+let currentMemoryBookId = null;
+let currentMemoryPageIndex = 0;
+
+function openMemoryBook(id) {
+    const books = getMemoryBooks();
+
+    const book = books.find(function(item) {
+        return item.id === id;
+    });
+
+    if (!book) return;
+
+    currentMemoryBookId = id;
+    currentMemoryPageIndex = 0;
+
+    if (!Array.isArray(book.pages)) {
+        book.pages = [""];
+        localStorage.setItem("afloatMemoryBooks", JSON.stringify(books));
+    }
+
+    document.getElementById("readerBookName").textContent = book.name;
+    document.getElementById("pageBookTitle").textContent = book.name;
+
+    document.getElementById("memoryReader").style.display = "block";
+
+    displayCurrentMemoryPage();
+
+    document.getElementById("memoryReader").scrollIntoView({
         behavior: "smooth",
         block: "center"
     });
 }
 
+function displayCurrentMemoryPage() {
+    const books = getMemoryBooks();
+
+    const book = books.find(function(item) {
+        return item.id === currentMemoryBookId;
+    });
+
+    if (!book) return;
+
+    document.getElementById("memoryWriting").value =
+        book.pages[currentMemoryPageIndex] || "";
+
+    document.getElementById("pageNumber").textContent =
+        "Page " + (currentMemoryPageIndex + 1);
+
+    document.getElementById("memorySaveMessage").textContent =
+        "Your memories are saved in this browser.";
+}
+
+function saveCurrentMemoryPage() {
+    const books = getMemoryBooks();
+
+    const book = books.find(function(item) {
+        return item.id === currentMemoryBookId;
+    });
+
+    if (!book) return;
+
+    if (!Array.isArray(book.pages)) {
+        book.pages = [""];
+    }
+
+    book.pages[currentMemoryPageIndex] =
+        document.getElementById("memoryWriting").value;
+
+    try {
+        localStorage.setItem("afloatMemoryBooks", JSON.stringify(books));
+
+        document.getElementById("memorySaveMessage").textContent =
+            "Your memory is being saved...";
+    } catch (error) {
+        document.getElementById("memorySaveMessage").textContent =
+            "Unable to save. Browser storage may be full.";
+    }
+}
+
+function changeMemoryPage(direction) {
+    saveCurrentMemoryPage();
+
+    const books = getMemoryBooks();
+
+    const book = books.find(function(item) {
+        return item.id === currentMemoryBookId;
+    });
+
+    if (!book) return;
+
+    const newIndex = currentMemoryPageIndex + direction;
+
+    if (newIndex < 0 || newIndex >= book.pages.length) return;
+
+    currentMemoryPageIndex = newIndex;
+
+    displayCurrentMemoryPage();
+}
+
+function addMemoryPage() {
+    saveCurrentMemoryPage();
+
+    const books = getMemoryBooks();
+
+    const book = books.find(function(item) {
+        return item.id === currentMemoryBookId;
+    });
+
+    if (!book) return;
+
+    book.pages.push("");
+    currentMemoryPageIndex = book.pages.length - 1;
+
+    try {
+        localStorage.setItem("afloatMemoryBooks", JSON.stringify(books));
+        displayCurrentMemoryPage();
+    } catch (error) {
+        book.pages.pop();
+        currentMemoryPageIndex = book.pages.length - 1;
+
+        document.getElementById("memorySaveMessage").textContent =
+            "Unable to add a page. Browser storage may be full.";
+    }
+}
+
+function closeMemoryBook() {
+    saveCurrentMemoryPage();
+
+    document.getElementById("memoryReader").style.display = "none";
+
+    currentMemoryBookId = null;
+}
+
+    
 function closePeople() {
     document.getElementById("peopleSpace").style.display = "none";
 }
