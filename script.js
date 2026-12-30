@@ -553,8 +553,7 @@ function openMemoryBook(id) {
         localStorage.setItem("afloatMemoryBooks", JSON.stringify(books));
     }
 
-    document.getElementById("readerBookName").textContent = book.name;
-    document.getElementById("pageBookTitle").textContent = book.name;
+   document.getElementById("readerBookName").textContent = book.name;
 
     document.getElementById("memoryReader").style.display = "block";
 
