@@ -565,7 +565,6 @@ function openMemoryBook(id) {
         block: "center"
     });
 }
-
 function displayCurrentMemoryPage() {
     const books = getMemoryBooks();
 
@@ -574,6 +573,26 @@ function displayCurrentMemoryPage() {
     });
 
     if (!book) return;
+
+    if (!Array.isArray(book.pages)) {
+        book.pages = [""];
+    }
+
+    const previousText = document.getElementById("previousMemoryText");
+
+    if (currentMemoryPageIndex > 0) {
+        previousText.textContent =
+            book.pages[currentMemoryPageIndex - 1] || "";
+
+        document.getElementById("leftPageNumber").textContent =
+            "Page " + currentMemoryPageIndex;
+    } else {
+        previousText.textContent =
+            "Every person leaves a little something in the pages of our lives.";
+
+        document.getElementById("leftPageNumber").textContent =
+            "A little introduction";
+    }
 
     document.getElementById("memoryWriting").value =
         book.pages[currentMemoryPageIndex] || "";
@@ -613,8 +632,6 @@ function saveCurrentMemoryPage() {
 }
 
 function changeMemoryPage(direction) {
-    saveCurrentMemoryPage();
-
     const books = getMemoryBooks();
 
     const book = books.find(function(item) {
@@ -627,11 +644,26 @@ function changeMemoryPage(direction) {
 
     if (newIndex < 0 || newIndex >= book.pages.length) return;
 
-    currentMemoryPageIndex = newIndex;
+    saveCurrentMemoryPage();
 
-    displayCurrentMemoryPage();
+    const bookElement = document.querySelector(".open-memory-book");
+
+    bookElement.classList.remove("turn-next", "turn-previous");
+
+    void bookElement.offsetWidth;
+
+    bookElement.classList.add(
+        direction > 0 ? "turn-next" : "turn-previous"
+    );
+
+    setTimeout(function() {
+        currentMemoryPageIndex = newIndex;
+
+        displayCurrentMemoryPage();
+
+        bookElement.classList.remove("turn-next", "turn-previous");
+    }, 650);
 }
-
 function addMemoryPage() {
     saveCurrentMemoryPage();
 
@@ -643,14 +675,25 @@ function addMemoryPage() {
 
     if (!book) return;
 
+    if (!Array.isArray(book.pages)) {
+        book.pages = [""];
+    }
+
     book.pages.push("");
-    currentMemoryPageIndex = book.pages.length - 1;
 
     try {
-        localStorage.setItem("afloatMemoryBooks", JSON.stringify(books));
+        localStorage.setItem(
+            "afloatMemoryBooks",
+            JSON.stringify(books)
+        );
+
+        currentMemoryPageIndex = book.pages.length - 1;
+
         displayCurrentMemoryPage();
+
     } catch (error) {
         book.pages.pop();
+
         currentMemoryPageIndex = book.pages.length - 1;
 
         document.getElementById("memorySaveMessage").textContent =
