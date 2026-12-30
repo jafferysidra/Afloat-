@@ -171,48 +171,90 @@
 
 </section>
 
-<section id="peopleSpace" class="people-space">
-    <div class="people-content">
-        <p class="welcome">CONNECTIONS & EXPERIENCES</p>
 
-        <h2>The people around me.</h2>
+<section id="peopleSpace" class="people-space">
+    <div class="memory-library">
+
+        <p class="welcome">A LITTLE PLACE FOR YOUR PEOPLE</p>
+
+        <h2>The Memory Library</h2>
 
         <p class="subtitle">
-            Think about the people, moments and conversations
-            that make life meaningful to you.
+            Some people leave little pieces of themselves
+            in our stories. Keep those stories here.
         </p>
 
-        <div class="people-question">
-            <h3>What do I enjoy doing with other people?</h3>
-            <p>Think about activities, conversations or little moments.</p>
-            <textarea id="people1" placeholder="I enjoy..."></textarea>
+        <div class="bookshelf">
+
+            <div class="library-shelf">
+                <div class="shelf-books" id="shelf1"></div>
+                <div class="shelf-wood"></div>
+            </div>
+
+            <div class="library-shelf">
+                <div class="shelf-books" id="shelf2"></div>
+                <div class="shelf-wood"></div>
+            </div>
+
+            <div class="library-shelf">
+                <div class="shelf-books" id="shelf3"></div>
+                <div class="shelf-wood"></div>
+            </div>
+
         </div>
 
-        <div class="people-question">
-            <h3>What makes me feel comfortable around someone?</h3>
-            <p>What qualities make you feel understood and respected?</p>
-            <textarea id="people2" placeholder="I feel comfortable when..."></textarea>
-        </div>
+        <p id="libraryEmpty" class="library-empty">
+            Your library is waiting for its first story.
+        </p>
 
-        <div class="people-question">
-            <h3>What kind of connections would I like to build?</h3>
-            <p>Think about the friendships and relationships you'd like in your life.</p>
-            <textarea id="people3" placeholder="I'd love to..."></textarea>
-        </div>
+        <button class="add-book-button" onclick="showBookForm()">
+            + Add a book
+        </button>
 
-        <div class="journal-buttons">
-            <button onclick="savePeople()">Save my thoughts</button>
-            <button onclick="closePeople()">Close</button>
-        </div>
+        <div id="bookForm" class="book-form">
 
-        <p id="peopleMessage"></p>
+            <h3>Create a new book</h3>
+
+            <label for="bookName">Whose story will this be?</label>
+            <input
+                type="text"
+                id="bookName"
+                placeholder="Enter their name..."
+                maxlength="35"
+            >
+
+            <label for="bookColour">Choose a cover colour</label>
+
+            <select id="bookColour">
+                <option value="#8D4145">Burgundy</option>
+                <option value="#526B5B">Forest green</option>
+                <option value="#405C78">Dusty blue</option>
+                <option value="#A77A4F">Warm brown</option>
+                <option value="#80658C">Muted purple</option>
+                <option value="#B7A16A">Antique gold</option>
+            </select>
+
+            <div class="book-form-buttons">
+                <button onclick="createMemoryBook()">Create book</button>
+                <button onclick="hideBookForm()">Cancel</button>
+            </div>
+
+            <p id="bookMessage"></p>
+
+        </div>
 
         <p class="privacy-note">
-            Your writing is stored in this browser on this device.
-            It is not encrypted.
+            Your books are stored in this browser on this device.
+            They are not encrypted or password-protected.
         </p>
+
+        <button class="close-library" onclick="closePeople()">
+            Close library
+        </button>
+
     </div>
 </section>
+
 
 <!-- MY TRAVEL BOARD -->
 
