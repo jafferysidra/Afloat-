@@ -1026,7 +1026,10 @@ footer {
 ========================= */
 
 
-/* MEMORY LIBRARY SECTION */
+
+/* =========================
+   MEMORY LIBRARY
+========================= */
 
 .people-space {
     display: none;
@@ -1043,12 +1046,6 @@ footer {
     margin-bottom: 18px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .people-space {
-        animation: none;
-    }
-}
-
 /* =========================
    MEMORY BOOK READER
 ========================= */
@@ -1061,44 +1058,112 @@ footer {
 }
 
 .reader-heading {
-    margin-bottom: 30px;
+    margin-bottom: 35px;
 }
+
+/* BOOK COVER AND DEPTH */
 
 .open-memory-book {
     position: relative;
     display: grid;
     grid-template-columns: 1fr 1fr;
     max-width: 850px;
-    min-height: 470px;
+    min-height: 490px;
     margin: auto;
+    padding: 17px;
     perspective: 1800px;
-    background: #624936;
-    padding: 15px;
-    border-radius: 12px;
-    box-shadow: 0 18px 35px rgba(45, 35, 25, 0.25);
+
+    background:
+        linear-gradient(90deg, #493426, #76583F 48%, #493426);
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 25px 45px rgba(45, 35, 25, 0.28),
+        0 8px 15px rgba(45, 35, 25, 0.18),
+        inset 0 0 12px rgba(0, 0, 0, 0.25);
 }
+
+/* CENTRE SPINE */
+
+.open-memory-book::after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    top: 12px;
+    bottom: 12px;
+    left: 50%;
+    width: 25px;
+    transform: translateX(-50%);
+    pointer-events: none;
+
+    background: linear-gradient(
+        to right,
+        rgba(48, 32, 20, 0.35),
+        rgba(255, 235, 195, 0.12),
+        rgba(48, 32, 20, 0.35)
+    );
+
+    border-radius: 50%;
+}
+
+/* PAPER PAGES */
 
 .memory-page {
     position: relative;
     min-width: 0;
+    min-height: 455px;
     padding: 35px 30px;
-    background: #F5EBD5;
+    overflow: hidden;
+
     color: #514437;
     text-align: left;
-    box-shadow: inset 0 0 18px rgba(100, 70, 40, 0.12);
-    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 12%,
+            rgba(190, 151, 100, 0.13),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 85% 90%,
+            rgba(174, 135, 91, 0.12),
+            transparent 45%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            rgba(130, 100, 65, 0.025) 0px,
+            rgba(130, 100, 65, 0.025) 1px,
+            transparent 1px,
+            transparent 4px
+        ),
+        #F4EAD5;
+
+    box-shadow:
+        inset 0 0 22px rgba(100, 70, 40, 0.12),
+        inset 0 0 3px rgba(100, 70, 40, 0.2);
 }
+
+/* PAPER EDGES */
 
 .left-page {
     border-radius: 5px 0 0 5px;
     transform-origin: right center;
-    border-right: 1px solid #D1BE9E;
+    border-right: 1px solid #C8B28F;
+    box-shadow:
+        inset -12px 0 18px rgba(90, 65, 40, 0.12),
+        inset 0 0 20px rgba(100, 70, 40, 0.1);
 }
 
 .right-page {
     border-radius: 0 5px 5px 0;
     transform-origin: left center;
+    box-shadow:
+        inset 12px 0 18px rgba(90, 65, 40, 0.12),
+        inset 0 0 20px rgba(100, 70, 40, 0.1);
 }
+
+/* INNER PAGE SHADOWS */
 
 .left-page::after,
 .right-page::after {
@@ -1112,33 +1177,41 @@ footer {
 
 .left-page::after {
     right: 0;
-    background: linear-gradient(to left, rgba(90, 65, 40, 0.12), transparent);
+    background: linear-gradient(
+        to left,
+        rgba(90, 65, 40, 0.13),
+        transparent
+    );
 }
 
 .right-page::after {
     left: 0;
-    background: linear-gradient(to right, rgba(90, 65, 40, 0.12), transparent);
+    background: linear-gradient(
+        to right,
+        rgba(90, 65, 40, 0.13),
+        transparent
+    );
 }
+
+/* LEFT PAGE DETAILS */
 
 .page-decoration {
     color: #A77A4F;
     font-size: 25px;
     text-align: center;
+    margin-top: 10px;
 }
 
-.left-page h3 {
+.previous-memory-text {
     font-family: Georgia, serif;
-    font-weight: normal;
-    text-align: center;
-    margin-top: 45px;
-}
-
-.page-intro {
-    font-family: Georgia, serif;
-    line-height: 1.9;
-    text-align: center;
-    margin-top: 25px;
+    font-size: 15px;
+    line-height: 2;
     color: #77634F;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 330px;
+    overflow-y: auto;
+    margin-top: 30px;
 }
 
 .page-number {
@@ -1152,7 +1225,10 @@ footer {
     font-size: 13px;
 }
 
+/* RIGHT PAGE WRITING */
+
 .right-page textarea {
+    box-sizing: border-box;
     width: 100%;
     height: 390px;
     resize: none;
@@ -1172,10 +1248,14 @@ footer {
     color: #A99780;
 }
 
+/* SAVE MESSAGE */
+
 .memory-save-message {
     color: #60777A;
     margin: 20px 0;
 }
+
+/* BUTTONS */
 
 .reader-controls {
     display: flex;
@@ -1193,15 +1273,16 @@ footer {
     background: #56777D;
     color: white;
     cursor: pointer;
-    transition: background 0.2s ease;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .reader-controls button:hover,
 .close-reader:hover {
     background: #405A60;
+    transform: translateY(-2px);
 }
 
-/* Page-turn motion */
+/* PAGE TURNING */
 
 .open-memory-book.turn-next .right-page {
     animation: turnNext 0.65s ease;
@@ -1235,36 +1316,55 @@ footer {
     }
 }
 
+/* MOBILE */
+
 @media (max-width: 650px) {
+    .memory-reader {
+        padding: 10px;
+    }
+
     .open-memory-book {
         min-height: 400px;
         padding: 8px;
     }
 
     .memory-page {
+        min-height: 380px;
         padding: 20px 12px;
     }
 
     .right-page textarea {
-        height: 340px;
+        height: 320px;
         font-size: 14px;
     }
 
-    .left-page h3 {
-        font-size: 17px;
+    .previous-memory-text {
+        font-size: 13px;
     }
 
-    .page-intro {
-        font-size: 13px;
+    .open-memory-book::after {
+        width: 16px;
     }
 }
 
+/* ACCESSIBILITY */
+
 @media (prefers-reduced-motion: reduce) {
+    .people-space {
+        animation: none;
+    }
+
     .open-memory-book.turn-next .right-page,
     .open-memory-book.turn-previous .left-page {
         animation: none;
     }
+
+    .reader-controls button,
+    .close-reader {
+        transition: none;
+    }
 }
+
 
 /* =========================
    MY TRAVEL BOARD
